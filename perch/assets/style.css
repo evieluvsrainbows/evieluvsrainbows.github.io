@@ -153,6 +153,13 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 560px) {
   .nav-links .hide-sm { display: none; }
 }
+@media (max-width: 420px) {
+  /* Room for the wordmark plus three short links on small phones. */
+  .nav { padding-left: 10px; gap: 8px; }
+  .brand { gap: 8px; font-size: 18px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 8px 9px; font-size: 14.5px; }
+}
 
 /* ---------- Buttons ---------- */
 
@@ -442,6 +449,73 @@ section { scroll-margin-top: 96px; }
 }
 .final p { margin: 0 auto 28px; max-width: 30em; color: var(--text-2); font-size: 19px; }
 .final .cta-row { justify-content: center; }
+
+/* ---------- Support page ---------- */
+
+.support-lede { margin: 0; color: var(--text-2); font-size: 19px; }
+.support { max-width: 860px; padding-bottom: 56px; display: grid; gap: 18px; }
+.support .path {
+  padding: .1em .45em; border-radius: 7px; font-weight: 600; font-size: .94em; white-space: nowrap;
+  background: rgba(26, 130, 250, 0.10); color: var(--text);
+}
+
+.contact-card {
+  display: grid; grid-template-columns: 56px 1fr; gap: 22px; align-items: start;
+  padding: clamp(24px, 4vw, 36px);
+  background:
+    linear-gradient(135deg, rgba(26,130,250,.10), rgba(255,179,71,.10)),
+    var(--surface);
+}
+.contact-icon {
+  width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+  color: #fff; background: var(--brand); box-shadow: 0 10px 22px -10px var(--brand);
+}
+.contact-icon svg { width: 28px; height: 28px; }
+.contact-body h2 { margin: 2px 0 8px; font-family: var(--font-round); font-size: 26px; letter-spacing: -0.02em; }
+.contact-body > p { margin: 0 0 20px; color: var(--text-2); }
+.contact-body .handle { overflow-wrap: anywhere; }
+.contact-note { margin: 18px 0 0 !important; font-size: 15px; color: var(--text-3) !important; }
+
+.support-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.tip { padding: 22px 24px; }
+.tip h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 17px; letter-spacing: -0.01em; }
+.tip h2 svg { width: 20px; height: 20px; color: var(--brand); flex: none; }
+.tip p { margin: 0; color: var(--text-2); font-size: 15.5px; }
+
+.faq { display: grid; gap: 10px; margin-top: 22px; }
+.faq-title {
+  margin: 0 0 8px; font-family: var(--font-round); text-align: center;
+  font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.025em;
+}
+.faq-item { border-radius: var(--radius-md); }
+.faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 22px; cursor: pointer; list-style: none;
+  font-weight: 600; font-size: 17px; letter-spacing: -0.01em;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: ""; flex: none; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--surface-border) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%231a82fa' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  transition: transform .2s ease;
+}
+.faq-item[open] summary::after { transform: rotate(180deg); }
+.faq-item summary:hover { color: var(--link); }
+.faq-item summary:focus-visible { outline-offset: -3px; border-radius: var(--radius-md); }
+.faq-answer { padding: 0 22px 18px; }
+.faq-answer p { margin: 0; color: var(--text-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item[open] .faq-answer { animation: faq-in .25s ease; }
+}
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 640px) {
+  .contact-card { grid-template-columns: 1fr; gap: 16px; }
+  .support-tips { grid-template-columns: 1fr; }
+  .support .path { white-space: normal; }
+  .faq-item summary { padding: 16px 18px; font-size: 16px; }
+  .faq-answer { padding: 0 18px 16px; }
+}
 
 /* ---------- Site root (apps index) and 404 ---------- */
 

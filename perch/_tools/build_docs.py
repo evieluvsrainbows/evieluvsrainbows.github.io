@@ -156,6 +156,8 @@ def nav_items(current, indent, header=False):
             first, _, rest = label.partition(" ")
             label = f'{first}<span class="hide-sm"> {rest}</span>'
         out.append(f'{pad}<li><a href="{href}"{aria}>{label}</a></li>')
+    # The support page is hand-written, not generated, but sits alongside the documents.
+    out.append(f'{pad}<li><a href="../support/">Support</a></li>')
     return "\n".join(out)
 
 
