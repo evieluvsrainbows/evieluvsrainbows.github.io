@@ -268,25 +268,32 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
   font-size: 12.5px; line-height: 1.4;
   display: flex; flex-direction: column;
   text-align: left;
+  container-type: inline-size; /* lets the status bar size itself to the screen (cqw) */
 }
 @media (prefers-color-scheme: dark) {
   .screen { background: #000; color: #f2f4ff; }
 }
 .island {
   position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
-  width: 30%; height: 26px; border-radius: 20px; background: #000; z-index: 3;
+  /* Proportions of the real Dynamic Island: about 21.5% of the screen's width, 0.39 times as tall as wide. */
+  width: 21.6%; aspect-ratio: 2.6 / 1; height: auto; border-radius: 999px; background: #000; z-index: 3;
 }
 /* Like iOS: the clock and the status icons sit level with the island's centre line, each centred in the
    space on its side of it. Because they're laid out in the screen's own frame, they stay in line with the
    island when the phone is tilted. */
 .statusbar {
-  display: grid; grid-template-columns: 1fr 30% 1fr; align-items: center; justify-items: center;
-  height: 46px; padding-top: 0; font-weight: 600; font-size: 13px; line-height: 1;
+  /* Like iOS: the clock and status icons are centred in the space either side of the island,
+     level with its centre line (island top 10px + half its height). */
+  display: grid; grid-template-columns: 1fr 21.6% 1fr; align-items: center; justify-items: center;
+  height: calc(20px + 21.6cqw / 2.6); padding-top: 0; line-height: 1;
 }
-.statusbar > span:first-child { grid-column: 1; padding-left: 6px; }
-.statusbar .icons { grid-column: 3; padding-right: 6px; }
-.statusbar .icons { display: flex; gap: 5px; align-items: center; }
-.statusbar .icons svg { height: 11px; width: auto; }
+.statusbar .clock {
+  grid-column: 1; padding-left: 4px;
+  font-weight: 600; font-size: 15px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+}
+.statusbar .icons { grid-column: 3; display: flex; gap: 5px; align-items: center; padding-right: 4px; }
+.statusbar .icons svg { display: block; height: 11px; width: auto; }
+.statusbar .sb-wifi { height: 12.4px; }
 .screen {
   --m-text: #0f1222; --m-2: #6b7088; --m-sep: rgba(60, 60, 67, .16); --m-glass: rgba(246, 247, 250, .72);
   --m-glass-on: rgba(0, 0, 0, .06); --m-btn: rgba(255, 255, 255, .8);
