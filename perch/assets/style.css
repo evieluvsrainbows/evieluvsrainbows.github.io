@@ -102,24 +102,32 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Sky backdrop ---------- */
 
-/* Safari (iOS 26) tints the strips behind its floating top and bottom bars with one solid colour each,
-   taken from a fixed element at that edge or else the page colour. It can't sample a gradient, so:
-   - the sky gradient sits on its own fixed layer, tall enough to reach under the toolbars (100lvh);
-   - the drifting glows fade out near both edges, so each edge is exactly one colour;
-   - a 1px fixed strip at the top hands Safari the sky's top colour, and <html> supplies the bottom one. */
+/* Safari (iOS 26 and later) draws pages edge to edge under its translucent floating toolbars, and tints the
+   strips around them with one solid colour per edge, taken from a fixed element touching that edge or else
+   the page colour. It can't sample a gradient. Fixed layers are clipped to the visible viewport, which grows
+   and shrinks as the toolbar collapses, while page content carries on underneath. So:
+   - <html> holds the page colour, which equals the bottom of the sky, for everything beyond the fixed layers;
+   - the sky gradient and glows are fixed layers pinned to that viewport (inset: 0), so they end where it ends
+     instead of being cut off part-way through a fade;
+   - the glows fade out well before every edge, so each edge is plain gradient whatever size the viewport is,
+     including side-column layouts (vertical tabs, iPhone Duo's outer screen);
+   - a 1px fixed strip at the top hands Safari the sky's top colour. */
 body::before, body::after {
   content: ""; position: fixed; left: 0; right: 0; top: 0; pointer-events: none;
 }
 body::before {
-  z-index: -2; height: 100vh; height: 100lvh;
+  z-index: -2; bottom: 0;
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 70%);
 }
 body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
 .sky {
-  position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh;
-  z-index: -1; overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%);
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  --fade-y: linear-gradient(180deg, transparent 0, #000 140px, #000 55%, transparent 88%);
+  --fade-x: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: var(--fade-y), var(--fade-x);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--fade-y), var(--fade-x);
+  mask-composite: intersect;
 }
 .sky span {
   position: absolute; border-radius: 50%; filter: blur(60px);
