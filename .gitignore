@@ -1,0 +1,108 @@
+# ---------------------------------------------------------------------------
+# evieluvsrainbows.github.io
+# A static GitHub Pages site. Everything committed here can end up published,
+# so keep local, generated and secret files out.
+# ---------------------------------------------------------------------------
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+Icon
+
+# --- Windows ---
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# --- Linux ---
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# --- Editors and IDEs ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.iml
+*.sublime-workspace
+.nova/
+.fleet/
+.zed/
+*.swp
+*.swo
+*.swn
+.*.sw?
+\#*\#
+.\#*
+*.bak
+*.orig
+*.rej
+*.tmp
+
+# --- Jekyll (GitHub Pages' builder, if you ever build locally) ---
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/bundle/
+
+# --- Node (if tooling is ever added) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+
+# --- Python (perch/_tools scripts) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# --- Logs and scratch files ---
+*.log
+logs/
+tmp/
+.cache/
+
+# --- Secrets and local environment ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.mobileprovision
+
+# --- Claude Code: personal settings (shared project settings stay tracked) ---
+.claude/settings.local.json
+**/.claude/settings.local.json
