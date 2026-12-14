@@ -212,20 +212,22 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
   padding: 8px; border-radius: var(--radius-lg);
   background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--shadow);
   backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px);
-  /* Closed: clipped to a sliver along its top edge, just under the header bar. Opening unrolls it downwards. */
-  visibility: hidden; opacity: 0; transform: translateY(-6px);
-  clip-path: inset(0 0 calc(100% - 56px) 0 round var(--radius-lg));
+  /* Opens by unrolling downwards from just under the header bar. It never fades: Safari switches off a layer's
+     backdrop blur while its opacity is below 1, so a fading panel shows the page sharply through it and then snaps
+     to frosted glass at the end. Only the links inside fade. Closed, it's clipped away to nothing at its top edge. */
+  visibility: hidden; transform: translateY(-6px);
+  clip-path: inset(0 0 100% 0 round var(--radius-lg));
   transition:
-    clip-path .28s cubic-bezier(.4,0,.2,1), transform .28s cubic-bezier(.4,0,.2,1),
-    opacity .2s ease .08s, visibility 0s linear .28s;
+    clip-path .26s cubic-bezier(.4,0,.2,1), transform .26s cubic-bezier(.4,0,.2,1), visibility 0s linear .26s;
 }
 .menu-open .site-menu {
-  visibility: visible; opacity: 1; transform: none;
-  clip-path: inset(0 0 0 0 round var(--radius-lg));
+  visibility: visible; transform: none;
+  clip-path: inset(0 0 0% 0 round var(--radius-lg));
   transition:
-    clip-path .5s cubic-bezier(.32,.72,0,1), transform .5s cubic-bezier(.32,.72,0,1),
-    opacity .18s ease, visibility 0s;
+    clip-path .55s cubic-bezier(.32,.72,0,1), transform .55s cubic-bezier(.32,.72,0,1), visibility 0s;
 }
+/* Once fully open, drop the clip so the panel's shadow shows (site.js adds this after the unroll). */
+.menu-open .site-menu.settled { clip-path: none; }
 .site-menu li {
   opacity: 0; transform: translateY(-8px);
   transition: opacity .15s ease, transform .2s ease;
@@ -236,6 +238,7 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
   transition-delay: calc(60ms + var(--i, 0) * 35ms);
 }
 @media (prefers-color-scheme: dark) { .site-menu { background: rgba(17, 26, 54, 0.88); } }
+.site-menu { max-height: calc(100svh - 100px - env(safe-area-inset-top)); overflow-y: auto; overscroll-behavior: contain; }
 .site-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .site-menu a {
   display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 12px 8px 8px;
@@ -259,31 +262,45 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
 .menu-chev { flex: none; width: 18px; height: 18px; color: var(--text-3); }
 .site-menu a[aria-current="page"] .menu-chev { color: currentColor; }
 
-/* Dims the page behind the open menu; tapping it closes the menu.
-   Safari tints the strips around its floating bars with the colour of a solid fixed layer touching that edge
-   (see the sky backdrop notes above). A plain translucent scrim would hand it a near-black and paint dark bands
-   around the toolbar. So the scrim is a gradient, which Safari can't sample, and the colours Safari does read,
-   the page colour on <html> and the 1px strip at the top, are dimmed by exactly the same amount instead.
-   The page doesn't scroll while the menu is open, so the toolbar can't collapse and uncover undimmed page. */
-.menu-scrim {
-  position: fixed; inset: 0; z-index: -1;
-  background: linear-gradient(var(--scrim), var(--scrim)); opacity: 0; visibility: hidden;
-  transition: opacity .3s ease, visibility 0s linear .3s;
+/* Dims the page behind the open menu; tapping anywhere outside it closes the menu (site.js).
+   Safari (iOS 26 and later) paints a solid band behind its floating bars, hiding the page there, when it finds a layer
+   pinned to the viewport (fixed, or inside the sticky header) at the bottom edge. It finds them by hit-testing along
+   the edges, and content blockers can make it more eager. So the dimming is a box-shadow, which is painted but can't
+   be hit, spread from an empty strip at the top of the sticky header far enough to cover the whole screen, including
+   under a collapsed or expanded toolbar. (A filter on the page doesn't work either: Safari leaves the part drawn under
+   its toolbar unfiltered.) The page colour stays as it is, since the shadow already dims it.
+   Safari tints the status bar from the first solid colour it finds at the top edge, and re-samples straight away
+   when a layer in the sticky header gains one. So while the menu is open, a layer at the top of the header
+   (.menu-statusbar, a real element: Safari ignores pseudo-elements here) carries the sky's top
+   colour dimmed by the same 28%: the status bar dims in step with the page.
+   It fades out just below the status bar, so it doesn't show as a band on the page. */
+.site-header::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; z-index: -1; pointer-events: none;
+  box-shadow: 0 0 0 200vmax var(--scrim); opacity: 0;
+  transition: opacity .3s ease;
 }
-.menu-open .menu-scrim { opacity: 1; visibility: visible; transition-delay: 0s; }
-html { --scrim: rgba(7, 13, 31, 0.28); transition: background-color .3s ease; }
-html.menu-open {
-  overflow: hidden; overscroll-behavior: none;
-  background-color: color-mix(in srgb, var(--sky-bottom), rgb(7 13 31) 28%);
+html.menu-open .site-header::before { opacity: 1; }
+html.menu-open main, html.menu-open .site-footer { pointer-events: none; user-select: none; -webkit-user-select: none; }
+html { --scrim: rgba(7, 13, 31, 0.28); }
+.menu-statusbar {
+  /* Spans the header, as Safari wants a layer covering its whole top bar area, and fades out below the status bar
+     so it blends into the dimmed sky. Safari reads the background colour, not the masked pixels. Hit-testable on
+     purpose: Safari finds the colour by hit-testing. */
+  position: absolute; inset: 0; display: none;
+  -webkit-mask-image: linear-gradient(#000 calc(env(safe-area-inset-top) + 24px), transparent);
+  mask-image: linear-gradient(#000 calc(env(safe-area-inset-top) + 24px), transparent);
 }
-body::after { transition: background-color .3s ease; }
-html.menu-open body::after { background-color: color-mix(in srgb, var(--sky-top), rgb(7 13 31) 28%); }
+/* While closing, it fades back to the plain sky colour with the page, so Safari re-tints the status bar to match,
+   and only then goes away: Safari re-samples when a coloured layer appears or changes, not when it disappears. */
+html.menu-open .menu-statusbar, html.menu-closing .menu-statusbar { display: block; background-color: var(--sky-top); transition: background-color .3s ease; }
+html.menu-open .menu-statusbar { background-color: color-mix(in srgb, var(--sky-top), rgb(7 13 31) 28%); }
+@starting-style { html.menu-open .menu-statusbar { background-color: var(--sky-top); } }
 
 @media (prefers-reduced-motion: reduce) {
-  /* A plain, quick fade with no movement. */
-  .site-menu, .menu-open .site-menu { transform: none; clip-path: none; transition: opacity .15s ease, visibility 0s linear .15s; }
-  .menu-open .site-menu { transition-delay: 0s; }
+  /* Opens and closes in place, with no movement. */
+  .site-menu, .menu-open .site-menu { transform: none; clip-path: none; transition: none; }
   .site-menu li, .menu-open .site-menu li { opacity: 1; transform: none; transition: none; }
+  .site-header::before, .menu-statusbar { transition: none !important; }
   .menu-icon span { transition-duration: 0s; }
 }
 
@@ -1003,7 +1020,7 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
 /* ---------- Print ---------- */
 
 @media print {
-  .menu-scrim, .site-menu,
+  .site-menu,
   .sky, .site-header, .skip-link, .back-to-top, .site-footer nav, .read-progress, .toc, .doc-icon,
   .link-btn, .prose h2 .anchor { display: none !important; }
   html, body { background: #fff; color: #000; font-size: 11pt; }
@@ -1050,3 +1067,6 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   .privacy-band { padding: 26px; }
   .phone { width: 290px; }
 }
+
+
+

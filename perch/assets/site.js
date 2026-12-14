@@ -40,23 +40,46 @@
     panel.id = "site-menu";
     panel.className = "site-menu";
     panel.innerHTML = `<ul>${items.join("")}</ul>`;
-    const scrim = document.createElement("div");
-    scrim.className = "menu-scrim";
-    nav.parentElement.append(panel, scrim);
+    nav.parentElement.append(panel);
 
     const header = nav.closest(".site-header");
+    // Gives Safari a dimmed colour for the status bar while the menu is open: see .menu-statusbar in style.css.
+    const statusbar = document.createElement("div");
+    statusbar.className = "menu-statusbar";
+    statusbar.setAttribute("aria-hidden", "true");
+    header.prepend(statusbar);
+    let closingTimer;
     const setOpen = (open, { focusButton = false } = {}) => {
       button.setAttribute("aria-expanded", String(open));
       button.querySelector(".visually-hidden").textContent = open ? "Close menu" : "Menu";
-      // On <html>, so the page colour and the top strip Safari reads can dim along with the page.
-      document.documentElement.classList.toggle("menu-open", open);
+      // On <html>: style.css dims the page and holds taps while it is set.
+      const root = document.documentElement;
+      const wasOpen = root.classList.contains("menu-open");
+      root.classList.toggle("menu-open", open);
+      // Keeps the status bar layer a moment after closing, so Safari re-tints the status bar (see style.css).
+      clearTimeout(closingTimer);
+      root.classList.toggle("menu-closing", wasOpen && !open);
+      if (wasOpen && !open) closingTimer = setTimeout(() => root.classList.remove("menu-closing"), 600);
+      if (!open) panel.classList.remove("settled");
       if (open) panel.querySelector("a")?.focus({ preventScroll: true });
       else if (focusButton) button.focus();
     };
     const isOpen = () => button.getAttribute("aria-expanded") === "true";
 
     button.addEventListener("click", () => setOpen(!isOpen()));
-    scrim.addEventListener("click", () => setOpen(false));
+    // Once the panel has finished unrolling, drop its clip so its shadow shows.
+    panel.addEventListener("transitionend", (e) => {
+      if (e.target === panel && e.propertyName === "clip-path" && isOpen()) panel.classList.add("settled");
+    });
+    // The dimmed page ignores taps while the menu is open (see style.css); a tap anywhere outside the header closes it.
+    document.addEventListener("click", (e) => {
+      if (isOpen() && !header.contains(e.target)) { e.preventDefault(); setOpen(false); }
+    }, true);
+    // Hold the page still while the menu is open, so Safari's toolbar can't collapse or expand underneath it.
+    // The panel itself may still scroll, on a short landscape screen.
+    const holdScroll = (e) => { if (isOpen() && !panel.contains(e.target)) e.preventDefault(); };
+    document.addEventListener("touchmove", holdScroll, { passive: false });
+    document.addEventListener("wheel", holdScroll, { passive: false });
     panel.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && isOpen()) { e.preventDefault(); setOpen(false, { focusButton: true }); }
