@@ -2,6 +2,73 @@
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Mobile menu, built from the header's own links so every page's list stays in step with its nav.
+  // Without this script, small screens keep showing the header links themselves.
+  const nav = document.querySelector(".site-header .nav");
+  if (nav) {
+    const icons = {
+      home: '<path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
+      features: '<path d="M10 2.5c.5 3.9 2.6 6 6.5 6.5-3.9.5-6 2.6-6.5 6.5-.5-3.9-2.6-6-6.5-6.5 3.9-.5 6-2.6 6.5-6.5z"/><path d="M18 13c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5z"/>',
+      privacy: '<path d="M12 21.5s7.5-3.6 7.5-9.4V5.4L12 2.5 4.5 5.4v6.7c0 5.8 7.5 9.4 7.5 9.4z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+      terms: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+      support: '<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 12.5h5"/>',
+    };
+    const kindOf = (path) => (path.match(/\/(features|privacy|terms|support)\/$/) || [, "home"])[1];
+    const here = location.pathname.replace(/index\.html$/, "");
+    const svg = (body, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+    const sources = [nav.querySelector(".brand"), ...nav.querySelectorAll(".nav-links a")].filter(Boolean);
+    const items = sources.map((a) => {
+      const url = new URL(a.href);
+      const kind = kindOf(url.pathname);
+      const label = a.classList.contains("brand") ? "Home" : a.textContent.trim();
+      const current = url.pathname === here ? ' aria-current="page"' : "";
+      return `<li><a href="${a.getAttribute("href")}" data-kind="${kind}"${current}>` +
+        `<span class="menu-tile">${svg(icons[kind], "")}</span><span class="menu-label">${label}</span>` +
+        svg('<path d="M9 6l6 6-6 6"/>', "menu-chev") + "</a></li>";
+    });
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "menu-btn";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", "site-menu");
+    button.innerHTML = '<span class="visually-hidden">Menu</span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span>';
+    nav.append(button);
+
+    const panel = document.createElement("div");
+    panel.id = "site-menu";
+    panel.className = "site-menu";
+    panel.innerHTML = `<ul>${items.join("")}</ul>`;
+    const scrim = document.createElement("div");
+    scrim.className = "menu-scrim";
+    nav.parentElement.append(panel, scrim);
+
+    const header = nav.closest(".site-header");
+    const setOpen = (open, { focusButton = false } = {}) => {
+      button.setAttribute("aria-expanded", String(open));
+      button.querySelector(".visually-hidden").textContent = open ? "Close menu" : "Menu";
+      header.classList.toggle("menu-open", open);
+      if (open) panel.querySelector("a")?.focus({ preventScroll: true });
+      else if (focusButton) button.focus();
+    };
+    const isOpen = () => button.getAttribute("aria-expanded") === "true";
+
+    button.addEventListener("click", () => setOpen(!isOpen()));
+    scrim.addEventListener("click", () => setOpen(false));
+    panel.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) { e.preventDefault(); setOpen(false, { focusButton: true }); }
+    });
+    // Close when focus moves out of the header, such as tabbing past the last link.
+    header.addEventListener("focusout", (e) => {
+      if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget)) setOpen(false);
+    });
+    // The button only shows on small screens; close the menu if the window grows past them.
+    const small = window.matchMedia("(max-width: 560px)");
+    small.addEventListener("change", () => { if (!small.matches) setOpen(false); });
+  }
+
   // Fade sections in as they scroll into view.
   const reveals = document.querySelectorAll(".reveal");
   if (!reduce && "IntersectionObserver" in window) {
