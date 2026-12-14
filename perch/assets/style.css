@@ -911,9 +911,10 @@ kbd {
 .log-card { padding: 24px 26px; border-radius: var(--radius-md); }
 .log-card h3 { margin: 0 0 14px; font-family: var(--font-round); font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; }
 .log-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.log-list li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--text-2); font-size: 15.5px; line-height: 1.5; }
+/* The tag sits in a gutter rather than a grid column, so inline markup in the text stays in its sentence. */
+.log-list li { position: relative; padding-left: 100px; color: var(--text-2); font-size: 15.5px; line-height: 1.5; }
 /* Sized to its text, never squeezed by the column, so even IMPROVED keeps its padding. */
-.log-list .tag { position: relative; justify-self: start; margin-top: 1px; }
+.log-list .tag { position: absolute; left: 0; top: 1px; }
 /* A colon screen readers hear between the tag and its text ("New: Perch is…"), but nobody sees. */
 .log-list .tag::after {
   content: ":"; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
@@ -958,8 +959,8 @@ kbd {
   .log-card h3 { font-size: 19px; }
   /* The tag leads its line, with the text wrapping beneath it, rather than taking a line of its own. */
   .log-list { gap: 12px; }
-  .log-list li { display: block; font-size: 15px; }
-  .log-list .tag { min-width: 0; margin: 0 8px 0 0; vertical-align: 1px; }
+  .log-list li { padding-left: 0; font-size: 15px; }
+  .log-list .tag { position: relative; top: 0; min-width: 0; margin: 0 8px 0 0; vertical-align: 1px; }
 }
 
 /* ---------- Site root (apps index) and 404 ---------- */
