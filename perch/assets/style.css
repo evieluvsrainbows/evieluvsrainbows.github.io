@@ -622,6 +622,7 @@ section { scroll-margin-top: calc(96px + env(safe-area-inset-top)); }
 .support .path {
   padding: .1em .45em; border-radius: 7px; font-weight: 600; font-size: .94em; white-space: nowrap;
   background: rgba(26, 130, 250, 0.10); color: var(--text);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 
 .contact-card {
@@ -802,6 +803,9 @@ kbd {
   .fx-jump ul {
     flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 2px 20px 6px;
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    /* Faded edges show the row carries on beyond the screen. */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 32px), transparent);
   }
   .fx-jump ul::-webkit-scrollbar { display: none; }
   .fx-grid { grid-template-columns: 1fr; }
@@ -855,8 +859,8 @@ kbd {
 }
 .log-legend li { display: inline-flex; align-items: center; gap: 8px; }
 
-/* Change tags */
-.tag {
+/* Change tags. Scoped to What's new: the landing page's phone drawing uses .tag for its hashtags. */
+:is(.log-list, .log-legend) .tag {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   min-width: 88px; padding: 3px 10px; border-radius: 999px;
   font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.4;
@@ -1189,7 +1193,7 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   .log-entry { break-inside: avoid; }
   .log-date { position: static; box-shadow: none; }
   .log-entry.reveal { opacity: 1 !important; transform: none !important; }
-  .tag { border: 1px solid currentColor; }
+  :is(.log-list, .log-legend) .tag { border: 1px solid currentColor; }
   .prose .summary, .prose .path { background: none; border: 0; padding: 0; }
   .prose .summary::before { display: none; }
   .prose a::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; }
@@ -1206,7 +1210,9 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   .a11y { grid-template-columns: 1fr; gap: 20px; }
   .privacy-band { grid-template-columns: 1fr; padding: 36px; gap: 32px; }
   .doc-layout { grid-template-columns: 1fr; gap: 16px; }
-  .toc { position: static; max-height: none; padding: 14px; }
+  .toc { position: static; max-height: none; padding: 0; }
+  .toc summary { min-height: 48px; padding: 14px 22px; cursor: pointer; }
+  .toc ol { margin: 0; padding: 0 14px 14px; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -1221,7 +1227,7 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   .a11y-list { grid-template-columns: 1fr; }
   .section { padding: 64px 0; }
   .privacy-band { padding: 26px; }
-  .phone { width: 290px; }
+  .phone { width: min(290px, 100%); }
 }
 
 
