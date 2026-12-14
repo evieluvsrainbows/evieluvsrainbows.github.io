@@ -881,49 +881,80 @@ kbd {
   position: relative; display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 24px;
   padding-bottom: 20px; scroll-margin-top: calc(96px + env(safe-area-inset-top));
 }
-/* The line, from this day's dot down to the next. */
+/* The line runs from the middle of this day's date to the middle of the next, behind both, so the dates read as
+   stops along one line, including while a date slides down beside its card. It fades out at the end of a month. */
 .log-entry::before {
-  content: ""; position: absolute; left: 39px; top: 70px; bottom: -6px; width: 2px; border-radius: 2px;
-  background: rgba(26, 130, 250, 0.2);
+  content: ""; position: absolute; left: 39px; top: 32px; bottom: -32px; width: 2px; border-radius: 2px;
+  background: rgba(26, 130, 250, 0.22);
 }
-.log-entry:has(+ .log-month)::before, .log-entry:last-child::before { bottom: 20px; }
+.log-entry:has(+ .log-month)::before, .log-entry:last-child::before {
+  bottom: 8px; background: linear-gradient(rgba(26, 130, 250, 0.22), transparent);
+}
+
+/* The date: a link to this day, so an update can be shared. Opaque, so the line passes behind it. */
 .log-date {
-  position: sticky; top: calc(100px + env(safe-area-inset-top)); align-self: start;
-  display: grid; place-items: center; width: 80px; height: 64px; border-radius: var(--radius-md);
-  background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--shadow);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  line-height: 1; text-align: center; padding-top: 4px;
+  position: sticky; top: calc(100px + env(safe-area-inset-top)); align-self: start; z-index: 1;
+  display: flex; align-items: center; justify-content: center; width: 80px; height: 64px;
+  border-radius: var(--radius-md); background: var(--surface-solid); border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow); color: inherit; text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease;
 }
-.log-day { display: block; font-family: var(--font-round); font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
-.log-mon { display: block; margin-top: -10px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.log-date:hover { border-color: rgba(26, 130, 250, 0.45); transform: translateY(-1px); }
+.log-date time { display: flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1; }
+.log-day { font-family: var(--font-round); font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
+.log-mon { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+
 .log-card { padding: 24px 26px; border-radius: var(--radius-md); }
 .log-card h3 { margin: 0 0 14px; font-family: var(--font-round); font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; }
 .log-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .log-list li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--text-2); font-size: 15.5px; line-height: 1.5; }
-.log-list .tag { margin-top: 1px; }
+.log-list .tag { position: relative; margin-top: 1px; }
+/* A colon screen readers hear between the tag and its text ("New: Perch is…"), but nobody sees. */
+.log-list .tag::after {
+  content: ":"; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 .log-first {
   background:
     linear-gradient(135deg, rgba(26,130,250,.10), rgba(255,179,71,.12)),
     var(--surface);
 }
 
+/* Arriving from a link to a day: its card and date glow briefly so it's easy to spot. */
+@media (prefers-reduced-motion: no-preference) {
+  .log-entry:target .log-card, .log-entry:target .log-date { animation: log-target 2.6s ease-out; }
+}
+.log-entry:target .log-date { border-color: rgba(26, 130, 250, 0.45); }
+/* No fade-in offset on a linked day, or the browser scrolls to where it was before sliding up. */
+.js .log-entry:target { transform: none; }
+@keyframes log-target {
+  0%, 35% { box-shadow: 0 0 0 3px rgba(26, 130, 250, 0.45), var(--shadow); }
+  100% { box-shadow: 0 0 0 3px rgba(26, 130, 250, 0), var(--shadow); }
+}
+
+/* "Last update" links to the newest day, but reads like the status beside it. */
+.log-status a[href^="#"] { color: var(--text-2); }
+.log-status a[href^="#"]:hover { color: var(--text); }
+
 @media (max-width: 640px) {
   .log-hero { padding: 44px 0 24px; }
   .log-legend { display: grid; justify-content: center; text-align: left; }
+  .log-legend .tag { min-width: 92px; }
   .log-month { margin-left: 0; }
   .log-entry { grid-template-columns: 1fr; gap: 10px; padding-bottom: 18px; }
   .log-entry::before { display: none; }
   /* On phones the date sits above its card as a small pill. */
   .log-date {
-    position: static; display: inline-flex; align-items: baseline; gap: 6px; justify-self: start;
-    width: auto; height: auto; padding: 6px 14px; border-radius: 999px; box-shadow: none;
+    position: static; justify-self: start; width: auto; height: auto; padding: 7px 14px;
+    border-radius: 999px; box-shadow: none;
   }
+  .log-date time { flex-direction: row; align-items: baseline; gap: 6px; }
   .log-day { font-size: 17px; }
-  .log-mon { margin: 0; font-size: 12px; }
   .log-card { padding: 20px; }
   .log-card h3 { font-size: 19px; }
-  .log-list li { grid-template-columns: 1fr; gap: 4px; font-size: 15px; }
-  .log-list .tag { justify-self: start; min-width: 0; }
+  /* The tag leads its line, with the text wrapping beneath it, rather than taking a line of its own. */
+  .log-list { gap: 12px; }
+  .log-list li { display: block; font-size: 15px; }
+  .log-list .tag { min-width: 0; margin: 0 8px 0 0; vertical-align: 1px; }
 }
 
 /* ---------- Site root (apps index) and 404 ---------- */
@@ -1153,6 +1184,11 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   .prose > * { max-width: none; }
   .prose p, .prose li, .prose .summary { color: #000; }
   .prose h2 { break-after: avoid; }
+  .log-entry::before, .log-status, .log-legend, .log-pulse { display: none; }
+  .log-entry { break-inside: avoid; }
+  .log-date { position: static; box-shadow: none; }
+  .log-entry.reveal { opacity: 1 !important; transform: none !important; }
+  .tag { border: 1px solid currentColor; }
   .prose .summary, .prose .path { background: none; border: 0; padding: 0; }
   .prose .summary::before { display: none; }
   .prose a::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; }
