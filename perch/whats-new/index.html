@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>What’s new — Perch</title>
-  <meta name="description" content="What’s in Perch 1.0.0 so far: a summary of the native Bluesky app for iPhone and iPad as it heads to the App Store.">
+  <meta name="description" content="Release notes for Perch, the native Bluesky app for iPhone and iPad, starting with version 1.0.0.">
   <meta name="theme-color" content="#cce8ff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a1433" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="What’s new in Perch">
-  <meta property="og:description" content="A summary of what’s in Perch 1.0.0 so far, on its way to the App Store.">
+  <meta property="og:description" content="Release notes for Perch, starting with version 1.0.0.">
   <meta property="og:url" content="https://evieluvsrainbows.github.io/perch/whats-new/">
   <meta property="og:image" content="https://evieluvsrainbows.github.io/perch/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -47,122 +47,35 @@
   <main id="main">
     <header class="container log-hero">
       <span class="kicker">What&rsquo;s new</span>
-      <h1>Version 1.0.0, <span class="accent">in the making.</span></h1>
-      <p class="lede">Perch 1.0.0 is on its way to the App Store. Here&rsquo;s a summary of everything built for the first release so far.</p>
+      <h1>What&rsquo;s new <span class="accent">in Perch.</span></h1>
+      <p class="lede">Release notes for every version of Perch, newest first. Version 1.0.0 is currently in development on its way to the App Store.</p>
       <ul class="log-status" aria-label="Perch at the moment">
         <li><span class="log-pulse" aria-hidden="true"></span>Version 1.0.0 in development</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Updated <time datetime="2026-12-14">14 December 2026</time></li>
+        <li><a href="#v1.0.0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Updated <time datetime="2026-12-14">14 December 2026</time></a></li>
         <li><a href="https://bsky.app/profile/evieluvsrainbows.bsky.social" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/></svg>Follow along on Bluesky</a></li>
       </ul>
     </header>
 
-    <section class="container release-wrap" aria-labelledby="v1-title">
-      <article class="card release-banner reveal">
-        <div class="release-banner-head">
+    <div class="container release-list">
+      <article class="release-entry reveal" id="v1.0.0" aria-labelledby="t-v1.0.0">
+        <a class="release-badge" href="#v1.0.0" aria-label="Version 1.0.0: link to this release">
           <span class="release-ver">1.0.0</span>
-          <span class="release-state">First release &middot; In development</span>
+          <span class="release-sub">In dev</span>
+        </a>
+        <div class="card release-card log-first">
+          <h2 id="t-v1.0.0">Introducing Perch</h2>
+          <p class="release-intro">The first release of Perch &mdash; a native Bluesky app built from scratch in Swift and UIKit for iPhone and iPad, with no third-party dependencies, no analytics and no tracking.</p>
+          <ul class="release-points">
+            <li><strong>Feeds &amp; discovery</strong> &mdash; Following and pinned custom feeds, feed filters, grouped reply threads, bookmarks, search, trends, lists with custom icons, starter packs and on-device post translation.</li>
+            <li><strong>Composer &amp; media</strong> &mdash; Single posts and multi-post threads with photos, videos, GIFs, built-in cropping and an alt text editor with text extraction, plus a full-screen viewer with Live Text, Visual Look Up and Picture in Picture.</li>
+            <li><strong>Make it yours</strong> &mdash; Light and dark themes, 20 accent colours plus your own, and 25 bundled post fonts with text size, line spacing and letter spacing controls.</li>
+            <li><strong>Safety &amp; privacy</strong> &mdash; Moderation Inbox for account notices and appeals, third-party labelers, content filters, muted words and accounts, misleading-link warnings and Keychain-only app-password sign-in.</li>
+            <li><strong>Built for iOS &amp; iPadOS</strong> &mdash; Dynamic Type, VoiceOver, Control Center and Home Screen actions, hardware keyboard shortcuts, ProMotion scrolling, and English and French localisations.</li>
+          </ul>
+          <p class="release-more">Want the full tour? <a href="../features/">Explore every feature &rarr;</a></p>
         </div>
-        <h2 id="v1-title">Bluesky, built natively for iPhone and iPad</h2>
-        <p>Written from scratch in Swift and UIKit with no third-party dependencies, no analytics, and no tracking. Perch 1.0.0 brings together a fast timeline, a full-featured thread composer, a rich media viewer, deep moderation tools and thoughtful typography.</p>
       </article>
-
-      <div class="release-grid">
-        <article class="card release-card reveal" style="--c:#1a82fa">
-          <div class="release-card-head">
-            <div class="feature-icon" style="--c:#1a82fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
-            <h3>Timeline &amp; feeds</h3>
-          </div>
-          <ul class="release-points">
-            <li>Switch between <strong>Following</strong> and your pinned custom feeds from Home, and choose whether replies, reposts and quote posts appear.</li>
-            <li>Reply chains grouped into readable threads with inline position badges, exact timestamps, saved posts and on-device post translation.</li>
-            <li>Double-tap to like, tap the top of a tab to refresh, and minimise the tab bar as you scroll.</li>
-          </ul>
-        </article>
-
-        <article class="card release-card reveal" style="--c:#ff5e3a">
-          <div class="release-card-head">
-            <div class="feature-icon" style="--c:#ff5e3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
-            <h3>Composer &amp; threads</h3>
-          </div>
-          <ul class="release-points">
-            <li>Write single posts or multi-post threads &mdash; split long text, reorder posts, drag photos into order, and get mention and hashtag suggestions as you type.</li>
-            <li>Attach photos, animated GIFs and videos (with chunked uploads and progress), crop with undo/redo and presets, and keep cropped areas and video locations private.</li>
-            <li>Zoomable <strong>alt text editor</strong> with text extraction and optional alt text requirements, plus reply and quote controls, language tagging and content warnings.</li>
-          </ul>
-        </article>
-
-        <article class="card release-card reveal" style="--c:#b84a00">
-          <div class="release-card-head">
-            <div class="feature-icon" style="--c:#b84a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><rect x="12" y="10" width="7" height="5" rx="1"/></svg></div>
-            <h3>Photo &amp; video viewer</h3>
-          </div>
-          <ul class="release-points">
-            <li>Full-screen photo viewer with smooth transitions, pinch to close, an info sheet, Copy (<code>&#8984;C</code>), Save to Photos and touch-and-hold uncropped previews.</li>
-            <li>Built on iOS image features: <strong>Live Text</strong>, <strong>Visual Look Up</strong> for animals, plants, landmarks and art, and subject lifting right out of a photo.</li>
-            <li>Video playback with <strong>Picture in Picture</strong>, sound controls and Wi-Fi-only autoplay, plus GIFs that respect iOS&rsquo;s Auto-Play Animated Images setting.</li>
-          </ul>
-        </article>
-
-        <article class="card release-card reveal" style="--c:#2fbf71">
-          <div class="release-card-head">
-            <div class="feature-icon" style="--c:#2fbf71"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-            <h3>Search, lists &amp; profiles</h3>
-          </div>
-          <ul class="release-points">
-            <li>Search posts, people, hashtags and custom feeds with recent searches, result filters, trending topics and suggested accounts sorted by interest.</li>
-            <li>Browse and follow <strong>starter packs</strong>, and create your own <strong>lists</strong> with custom cropped icons.</li>
-            <li>Profiles with pinned posts, pronouns, &ldquo;Follows You&rdquo; connection details, follow lists, grouped threads and profile editing.</li>
-          </ul>
-        </article>
-
-        <article class="card release-card reveal" style="--c:#8b5cf6">
-          <div class="release-card-head">
-            <div class="feature-icon" style="--c:#8b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg></div>
-            <h3>Typography &amp; appearance</h3>
-          </div>
-          <ul class="release-points">
-            <li>A dedicated <strong>Typography</strong> screen with 25 bundled post fonts grouped by style, plus text size, line spacing and letter spacing.</li>
-            <li>Light and dark themes with 20 accent colours (Perch&rsquo;s own and standard iOS) plus your own custom colour.</li>
-            <li>Settings presented as a sheet, with choices for startup tab, tab bar labels, link handling and single-tap cache clearing.</li>
-          </ul>
-        </article>
-
-        <article class="card release-card reveal" style="--c:#e11d48">
-          <div class="release-card-head">
-            <div class="feature-icon" style="--c:#e11d48"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4z"/></svg></div>
-            <h3>Moderation, safety &amp; privacy</h3>
-          </div>
-          <ul class="release-points">
-            <li>A <strong>Moderation Inbox</strong> to see your account&rsquo;s standing, read notices and report outcomes, and appeal decisions without leaving Perch.</li>
-            <li>Third-party labelers, Bluesky content filters across feeds, profiles and notifications, muted words with optional expiry, muted threads, muted and blocked accounts, and Hidden Posts.</li>
-            <li>App-password sign-in stored only in the device Keychain, warnings before opening misleading links, and a Rate Limits view in Advanced settings.</li>
-          </ul>
-        </article>
-
-        <article class="card release-card reveal" style="--c:#0ea5e9">
-          <div class="release-card-head">
-            <div class="feature-icon" style="--c:#0ea5e9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
-            <h3>Notifications &amp; iOS integration</h3>
-          </div>
-          <ul class="release-points">
-            <li>Notifications for likes, new followers, replies, mentions, quotes and reposts, marked as seen across your devices.</li>
-            <li>A <strong>New Post</strong> control for Control Center, Home Screen quick actions and hardware keyboard shortcuts.</li>
-            <li>ProMotion frame rates, smooth scrolling and tactile haptics throughout the app.</li>
-          </ul>
-        </article>
-
-        <article class="card release-card reveal" style="--c:#14b8a6">
-          <div class="release-card-head">
-            <div class="feature-icon" style="--c:#14b8a6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-            <h3>Accessibility &amp; languages</h3>
-          </div>
-          <ul class="release-points">
-            <li>Dynamic Type up to the largest accessibility text sizes, VoiceOver support, and respect for Reduce Motion, Reduce Transparency, Increase Contrast and Bold Text.</li>
-            <li>Localised in <strong>English</strong> (US, UK and Canada) and <strong>French</strong> (France and Canada).</li>
-          </ul>
-        </article>
-      </div>
-    </section>
+    </div>
 
     <section class="section" aria-labelledby="next-title">
       <div class="container">

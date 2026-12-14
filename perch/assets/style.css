@@ -963,66 +963,74 @@ kbd {
   .log-list .tag { position: relative; top: 0; min-width: 0; margin: 0 8px 0 0; vertical-align: 1px; }
 }
 
-/* Release summary (What's new) */
-.release-wrap { max-width: 980px; padding-bottom: 24px; }
-.release-banner {
-  padding: 32px 34px; margin-bottom: 20px; border-radius: var(--radius-lg);
-  background:
-    linear-gradient(135deg, rgba(26, 130, 250, 0.10), rgba(255, 179, 71, 0.12)),
-    var(--surface);
+/* Release notes (What's new) */
+.release-list { max-width: 880px; padding-bottom: 24px; }
+.release-entry {
+  position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px;
+  padding-bottom: 24px; scroll-margin-top: calc(96px + env(safe-area-inset-top));
 }
-.release-banner-head {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px;
+.release-entry::before {
+  content: ""; position: absolute; left: 47px; top: 34px; bottom: -34px; width: 2px; border-radius: 2px;
+  background: rgba(26, 130, 250, 0.22);
 }
-.release-ver {
-  display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px;
-  background: var(--brand); color: #fff;
-  font-family: var(--font-round); font-size: 14px; font-weight: 750; letter-spacing: 0.02em;
-}
-.release-state {
-  font-size: 14px; font-weight: 600; color: var(--text-3);
-}
-.release-banner h2 {
-  margin: 0 0 10px; font-family: var(--font-round);
-  font-size: clamp(24px, 3vw, 32px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 800;
-}
-.release-banner p { margin: 0; max-width: 64ch; color: var(--text-2); font-size: 17px; line-height: 1.55; }
+.release-entry:last-child::before { display: none; }
 
-.release-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+.release-badge {
+  position: sticky; top: calc(100px + env(safe-area-inset-top)); align-self: start; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  width: 96px; padding: 12px 10px; border-radius: var(--radius-md);
+  background: var(--surface-solid); border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow); color: inherit; text-decoration: none; line-height: 1;
+  transition: border-color .15s ease, transform .15s ease;
 }
-.release-card { padding: 26px 28px; border-radius: var(--radius-md); display: flex; flex-direction: column; }
-.release-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.release-card-head .feature-icon { width: 42px; height: 42px; border-radius: 12px; flex: none; }
-.release-card-head .feature-icon svg { width: 21px; height: 21px; }
-.release-card h3 {
-  margin: 0; font-family: var(--font-round);
-  font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 750;
+.release-badge:hover { border-color: rgba(26, 130, 250, 0.45); transform: translateY(-1px); }
+.release-ver {
+  font-family: var(--font-round); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
 }
+.release-sub {
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand);
+}
+
+.release-card { padding: 28px 30px; border-radius: var(--radius-md); }
+.release-card h2 {
+  margin: 0 0 10px; font-family: var(--font-round);
+  font-size: clamp(22px, 2.6vw, 26px); line-height: 1.18; letter-spacing: -0.025em; font-weight: 800;
+}
+.release-intro { margin: 0 0 18px; color: var(--text-2); font-size: 16.5px; line-height: 1.55; }
 .release-points {
-  list-style: none; margin: 0; padding: 0; display: grid; gap: 10px;
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 11px;
 }
 .release-points li {
   position: relative; padding-left: 18px; color: var(--text-2); font-size: 15.5px; line-height: 1.5;
 }
 .release-points li::before {
   content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--c, var(--brand)); opacity: 0.8;
+  background: var(--brand); opacity: 0.75;
 }
 .release-points strong { color: var(--text); font-weight: 620; }
-.release-points code {
-  font: 0.88em ui-monospace, "SF Mono", Menlo, monospace;
-  padding: .1em .4em; border-radius: 6px; background: var(--surface-border); color: var(--text);
+.release-more {
+  margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--surface-border);
+  font-size: 15px; color: var(--text-2);
 }
+.release-more a { color: var(--link); font-weight: 600; text-decoration: none; }
+.release-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .release-grid .reveal:nth-child(2n) { transition-delay: .06s; }
+  .release-entry:target .release-card, .release-entry:target .release-badge { animation: log-target 2.6s ease-out; }
 }
-@media (max-width: 760px) {
-  .release-banner { padding: 24px 22px; }
-  .release-grid { grid-template-columns: 1fr; gap: 14px; }
+.release-entry:target .release-badge { border-color: rgba(26, 130, 250, 0.45); }
+.js .release-entry:target { transform: none; }
+
+@media (max-width: 640px) {
+  .release-entry { grid-template-columns: 1fr; gap: 10px; padding-bottom: 18px; }
+  .release-entry::before { display: none; }
+  .release-badge {
+    position: static; flex-direction: row; align-items: baseline; gap: 8px;
+    justify-self: start; width: auto; padding: 7px 14px; border-radius: 999px; box-shadow: none;
+  }
+  .release-ver { font-size: 16px; }
   .release-card { padding: 22px; }
-  .release-card h3 { font-size: 19px; }
+  .release-intro { font-size: 15.5px; }
   .release-points li { font-size: 15px; }
 }
 
@@ -1254,11 +1262,10 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   .prose p, .prose li, .prose .summary { color: #000; }
   .prose h2 { break-after: avoid; }
   .log-entry::before, .log-status, .log-legend, .log-pulse { display: none; }
-  .log-entry { break-inside: avoid; }
-  .log-date { position: static; box-shadow: none; }
-  .log-entry.reveal, .release-banner.reveal, .release-card.reveal { opacity: 1 !important; transform: none !important; }
-  .release-grid { grid-template-columns: 1fr; }
-  .release-banner, .release-card { break-inside: avoid; }
+  .log-entry, .release-entry { break-inside: avoid; }
+  .log-date, .release-badge { position: static; box-shadow: none; }
+  .release-entry::before { display: none; }
+  .log-entry.reveal, .release-entry.reveal { opacity: 1 !important; transform: none !important; }
   :is(.log-list, .log-legend) .tag { border: 1px solid currentColor; }
   .prose .summary, .prose .path { background: none; border: 0; padding: 0; }
   .prose .summary::before { display: none; }
