@@ -18,12 +18,12 @@
     const svg = (body, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
     const sources = [nav.querySelector(".brand"), ...nav.querySelectorAll(".nav-links a")].filter(Boolean);
-    const items = sources.map((a) => {
+    const items = sources.map((a, i) => {
       const url = new URL(a.href);
       const kind = kindOf(url.pathname);
       const label = a.classList.contains("brand") ? "Home" : a.textContent.trim();
       const current = url.pathname === here ? ' aria-current="page"' : "";
-      return `<li><a href="${a.getAttribute("href")}" data-kind="${kind}"${current}>` +
+      return `<li style="--i:${i}"><a href="${a.getAttribute("href")}" data-kind="${kind}"${current}>` +
         `<span class="menu-tile">${svg(icons[kind], "")}</span><span class="menu-label">${label}</span>` +
         svg('<path d="M9 6l6 6-6 6"/>', "menu-chev") + "</a></li>";
     });
@@ -48,7 +48,8 @@
     const setOpen = (open, { focusButton = false } = {}) => {
       button.setAttribute("aria-expanded", String(open));
       button.querySelector(".visually-hidden").textContent = open ? "Close menu" : "Menu";
-      header.classList.toggle("menu-open", open);
+      // On <html>, so the page colour and the top strip Safari reads can dim along with the page.
+      document.documentElement.classList.toggle("menu-open", open);
       if (open) panel.querySelector("a")?.focus({ preventScroll: true });
       else if (focusButton) button.focus();
     };
