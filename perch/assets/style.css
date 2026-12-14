@@ -258,6 +258,7 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
 .site-menu [data-kind="privacy"] { --c: #1c7f3a; }
 .site-menu [data-kind="terms"] { --c: #6a45d6; }
 .site-menu [data-kind="support"] { --c: #00788a; }
+.site-menu [data-kind="whats-new"] { --c: #c42b68; }
 .menu-label { flex: 1; }
 .menu-chev { flex: none; width: 18px; height: 18px; color: var(--text-3); }
 .site-menu a[aria-current="page"] .menu-chev { color: currentColor; }
@@ -304,7 +305,10 @@ html.menu-open .menu-statusbar { background-color: color-mix(in srgb, var(--sky-
   .menu-icon span { transition-duration: 0s; }
 }
 
-@media (max-width: 560px) {
+/* The menu takes over from the header links once all five no longer fit. Without the script, the less essential
+   links drop out instead (.hide-md, then .hide-sm). */
+@media (max-width: 760px) {
+  .nav-links .hide-md { display: none; }
   .js .nav-links { display: none; }
   .js .menu-btn { display: grid; }
   .js .nav { padding: 6px 6px 6px 14px; }
@@ -805,6 +809,121 @@ kbd {
   .fx-section .a11y-list { grid-template-columns: 1fr; }
   .keys { grid-template-columns: 1fr; }
   .font-shelf > div { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* ---------- What's new ---------- */
+
+.log-hero { padding: 64px 0 32px; text-align: center; }
+.log-hero h1 {
+  margin: 0 auto 18px; max-width: 13em; font-family: var(--font-round);
+  font-size: clamp(40px, 6vw, 68px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 800;
+}
+.log-hero h1 .accent {
+  background: linear-gradient(100deg, var(--brand) 10%, #7b6cff 60%, var(--sun-2) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.log-hero .lede { margin: 0 auto 28px; }
+
+.log-status {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin: 0 0 22px; padding: 0; list-style: none;
+}
+.log-status li, .log-status a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 15px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--surface-border);
+  color: var(--text-2); font-size: 14.5px; font-weight: 550; text-decoration: none;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.log-status li:has(a) { padding: 0; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.log-status a { color: var(--link); transition: background-color .15s ease; }
+.log-status a:hover { background: var(--surface-solid); }
+.log-status svg { width: 16px; height: 16px; flex: none; color: var(--brand); }
+.log-pulse {
+  position: relative; width: 9px; height: 9px; border-radius: 50%; background: #2fbf71; flex: none;
+}
+.log-pulse::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2fbf71;
+  animation: log-pulse 2.4s ease-out infinite;
+}
+@keyframes log-pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(2.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .log-pulse::after { animation: none; } }
+
+.log-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
+  margin: 0; padding: 0; list-style: none; color: var(--text-3); font-size: 13.5px;
+}
+.log-legend li { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Change tags */
+.tag {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 74px; padding: 3px 9px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.4;
+}
+.tag-new { color: #17703c; background: rgba(47, 191, 113, 0.16); }
+.tag-better { color: #0b5fcc; background: rgba(26, 130, 250, 0.13); }
+.tag-fixed { color: #a34400; background: rgba(255, 146, 58, 0.18); }
+@media (prefers-color-scheme: dark) {
+  .tag-new { color: #6fe0a2; background: rgba(47, 191, 113, 0.18); }
+  .tag-better { color: #8cc4ff; background: rgba(26, 130, 250, 0.2); }
+  .tag-fixed { color: #ffb37a; background: rgba(255, 146, 58, 0.18); }
+}
+
+/* Timeline: a date column with a line running through it, beside each day's card. */
+.log { max-width: 880px; padding-bottom: 24px; }
+.log-month {
+  margin: 40px 0 18px 104px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-3);
+}
+.log-month:first-child { margin-top: 12px; }
+.log-entry {
+  position: relative; display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 24px;
+  padding-bottom: 20px; scroll-margin-top: calc(96px + env(safe-area-inset-top));
+}
+/* The line, from this day's dot down to the next. */
+.log-entry::before {
+  content: ""; position: absolute; left: 39px; top: 70px; bottom: -6px; width: 2px; border-radius: 2px;
+  background: rgba(26, 130, 250, 0.2);
+}
+.log-entry:has(+ .log-month)::before, .log-entry:last-child::before { bottom: 20px; }
+.log-date {
+  position: sticky; top: calc(100px + env(safe-area-inset-top)); align-self: start;
+  display: grid; place-items: center; width: 80px; height: 64px; border-radius: var(--radius-md);
+  background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--shadow);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  line-height: 1; text-align: center; padding-top: 4px;
+}
+.log-day { display: block; font-family: var(--font-round); font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
+.log-mon { display: block; margin-top: -10px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.log-card { padding: 24px 26px; border-radius: var(--radius-md); }
+.log-card h3 { margin: 0 0 14px; font-family: var(--font-round); font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; }
+.log-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.log-list li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--text-2); font-size: 15.5px; line-height: 1.5; }
+.log-list .tag { margin-top: 1px; }
+.log-first {
+  background:
+    linear-gradient(135deg, rgba(26,130,250,.10), rgba(255,179,71,.12)),
+    var(--surface);
+}
+
+@media (max-width: 640px) {
+  .log-hero { padding: 44px 0 24px; }
+  .log-legend { display: grid; justify-content: center; text-align: left; }
+  .log-month { margin-left: 0; }
+  .log-entry { grid-template-columns: 1fr; gap: 10px; padding-bottom: 18px; }
+  .log-entry::before { display: none; }
+  /* On phones the date sits above its card as a small pill. */
+  .log-date {
+    position: static; display: inline-flex; align-items: baseline; gap: 6px; justify-self: start;
+    width: auto; height: auto; padding: 6px 14px; border-radius: 999px; box-shadow: none;
+  }
+  .log-day { font-size: 17px; }
+  .log-mon { margin: 0; font-size: 12px; }
+  .log-card { padding: 20px; }
+  .log-card h3 { font-size: 19px; }
+  .log-list li { grid-template-columns: 1fr; gap: 4px; font-size: 15px; }
+  .log-list .tag { justify-self: start; min-width: 0; }
 }
 
 /* ---------- Site root (apps index) and 404 ---------- */

@@ -211,6 +211,7 @@ def render(name, doc, title, effective, blocks, toc):
         <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="30" height="30">Perch</a>
         <ul class="nav-links">
           <li class="hide-sm"><a href="../features/">Features</a></li>
+          <li class="hide-md"><a href="../whats-new/">What&rsquo;s new</a></li>
 {nav_items(name, 10, header=True)}
         </ul>
       </nav>
@@ -257,6 +258,7 @@ def render(name, doc, title, effective, blocks, toc):
           <ul>
             <li><a href="../">Home</a></li>
             <li><a href="../features/">Features</a></li>
+            <li><a href="../whats-new/">What&rsquo;s new</a></li>
 {nav_items(name, 12)}
           </ul>
         </nav>

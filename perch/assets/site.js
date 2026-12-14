@@ -11,9 +11,10 @@
       features: '<path d="M10 2.5c.5 3.9 2.6 6 6.5 6.5-3.9.5-6 2.6-6.5 6.5-.5-3.9-2.6-6-6.5-6.5 3.9-.5 6-2.6 6.5-6.5z"/><path d="M18 13c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5z"/>',
       privacy: '<path d="M12 21.5s7.5-3.6 7.5-9.4V5.4L12 2.5 4.5 5.4v6.7c0 5.8 7.5 9.4 7.5 9.4z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
       terms: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+      "whats-new": '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>',
       support: '<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 12.5h5"/>',
     };
-    const kindOf = (path) => (path.match(/\/(features|privacy|terms|support)\/$/) || [, "home"])[1];
+    const kindOf = (path) => (path.match(/\/(features|whats-new|privacy|terms|support)\/$/) || [, "home"])[1];
     const here = location.pathname.replace(/index\.html$/, "");
     const svg = (body, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
@@ -89,7 +90,7 @@
       if (isOpen() && e.relatedTarget && !header.contains(e.relatedTarget)) setOpen(false);
     });
     // The button only shows on small screens; close the menu if the window grows past them.
-    const small = window.matchMedia("(max-width: 560px)");
+    const small = window.matchMedia("(max-width: 760px)");
     small.addEventListener("change", () => { if (!small.matches) setOpen(false); });
   }
 
