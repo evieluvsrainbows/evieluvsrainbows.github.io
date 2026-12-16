@@ -47,8 +47,8 @@
       <div class="doc-icon"><img src="../assets/icon.svg" alt="" width="64" height="64"></div>
       <h1>Perch Privacy Policy</h1>
       <ul class="doc-meta">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><time datetime="2026-12-14">Effective December 14, 2026</time></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min read</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><time datetime="2026-12-16">Effective December 16, 2026</time></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>9 min read</li>
         <li class="print-only-hide"><button class="link-btn" type="button" data-print><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>Print or save as PDF</button></li>
       </ul>
     </header>
@@ -91,7 +91,7 @@
 
         <p>Every Bluesky app works this way, and most of Bluesky is <strong>public by design</strong>: your posts, likes, reposts, follows and profile can be seen by anyone, not only people using Perch. What your hosting provider and Bluesky do with your information is covered by their privacy policies, not this one. For Bluesky, that's the <a href="https://bsky.social/about/support/privacy-policy" rel="noopener">Bluesky Privacy Policy</a>.</p>
 
-        <p>Some of your choices are saved to your Bluesky account rather than to your device, so they follow you to other Bluesky apps: your content filters, muted words and accounts, posts you've hidden, the labeling services you subscribe to, and which notifications you've already seen. Like the rest of your account, they're kept by your hosting provider.</p>
+        <p>Some of your choices are saved to your Bluesky account rather than to your device, so they follow you to other Bluesky apps: your content filters, muted words and accounts, posts you've hidden, the labeling services you subscribe to, whether verification badges are hidden, who can ask to be notified when you post, and which notifications you've already seen. Like the rest of your account, they're kept by your hosting provider.</p>
 
         <p>Reports you file about posts or accounts go to Bluesky's moderation service for review.</p>
 
@@ -99,7 +99,9 @@
 
         <p class="lead-in"><strong>Labeling services.</strong> If you subscribe to labeling services run by other people or groups, Perch tells your hosting provider which ones, so Bluesky can include their labels with the posts you see. Perch doesn't contact those services itself. Each one sets its own rules for what it labels.</p>
 
-        <p class="lead-in"><strong>Hiding your profile from signed-out visitors.</strong> The <strong>Hide When Signed Out</strong> switch in <strong class="path">Settings › Account</strong> adds a marker to your Bluesky profile asking apps and websites not to show your profile and posts to people who aren't signed in. Bluesky's own app and website respect it, but other apps might not, and your posts stay public to anyone signed in. It isn't a way to make your account private.</p>
+        <p class="lead-in"><strong>Hiding your profile from signed-out visitors.</strong> The <strong>Hide When Signed Out</strong> switch in <strong class="path">Settings › Privacy &amp; Security</strong> adds a marker to your Bluesky profile asking apps and websites not to show your profile and posts to people who aren't signed in. Bluesky's own app and website respect it, but other apps might not, and your posts stay public to anyone signed in. It isn't a way to make your account private.</p>
+
+        <p class="lead-in"><strong>Post notifications.</strong> The <strong>Post Notifications</strong> choice in <strong class="path">Settings › Privacy &amp; Security</strong> sets who can ask to be notified when you post: your followers, your mutuals or no one. Perch saves it as a record in your Bluesky account, which, like your posts and follows, is public.</p>
 
         <p class="lead-in"><strong>Your birth date.</strong> Perch can show the birth date on your Bluesky account in <strong class="path">Settings › Account</strong>, and uses it to decide whether adult content is available (see below). It reads it from Bluesky when needed and doesn't save it on your device.</p>
 
@@ -109,6 +111,8 @@
 
         <p>Once you're signed in, Perch keeps your session in the iOS Keychain, tied to this device. It doesn't sync to iCloud or move to a new device with your backups. Your hosting provider sends your email address when you sign in, but Perch has no use for it, so it discards it instead of saving it.</p>
 
+        <p class="lead-in"><strong>App lock.</strong> You can lock Perch with Face ID, Touch ID or your device passcode in <strong class="path">Settings › Privacy &amp; Security</strong>. iOS does the checking: Perch only learns whether it succeeded, and never sees your face, fingerprint or passcode.</p>
+
         <p>When you sign out, Perch deletes your session from the Keychain and clears everything tied to your account (see below). If you delete Perch and reinstall it later, it removes any sign-in left over from before, so you start fresh.</p>
 
         <h2 id="what-stays-on-your-device">What stays on your device<a class="anchor" href="#what-stays-on-your-device" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -116,13 +120,13 @@
         <p>To stay quick and remember how you like things, Perch keeps a few things on your device. None of it is sent anywhere.</p>
 
         <ul>
-          <li><strong>Your settings</strong>: appearance, theme, accent colour, post font and text size, media, autoplay and data-saver choices, link and browser options, confirmations, and the like.</li>
+          <li><strong>Your settings</strong>: appearance, theme, accent colour, post font and text size, media, autoplay and data-saver choices, link and browser options, app lock, confirmations, and the like.</li>
           <li><strong>A little history</strong>: your recent searches, hashtags you've used lately, the feed you last had open, your posting language and suggestions you've dismissed.</li>
           <li><strong>Caches</strong>: images, GIFs and temporary media files, so they don't need downloading again. Perch also notes whether each link preview image is wide or square, only so the layout doesn't jump as it loads.</li>
           <li><strong>Your place in videos</strong>, kept in memory only and forgotten when the app closes.</li>
         </ul>
 
-        <p>Signing out clears your history, cached images and media, and any cookies set by video hosts. Your settings stay, since they're about the app rather than your account. You can clear the cache yourself at any time in <strong class="path">Settings › Advanced › Clear Cache</strong>, and put your settings back to how they started in <strong class="path">Settings › Advanced › Reset Local Preferences</strong>.</p>
+        <p>Signing out clears your history, cached images and media, and any cookies set by video hosts. Your settings stay, since they're about the app rather than your account. You can clear the cache yourself at any time in <strong class="path">Settings › Advanced › Clear Cache</strong>, and put your settings back to how they started in <strong class="path">Settings › Advanced › Reset Local Preferences</strong>. Resetting leaves app lock and <strong>Link Previews</strong> as you set them.</p>
 
         <h2 id="other-websites">Other websites<a class="anchor" href="#other-websites" aria-hidden="true" tabindex="-1">#</a></h2>
 
@@ -130,11 +134,11 @@
 
         <p>When Perch downloads one of these, the site sees what it would see if you visited it: your IP address and which file was requested. Perch never sends your Bluesky sign-in to these sites, and image downloads neither send nor accept cookies, so a site can't use them to follow you from one picture to the next. Video hosts may set cookies to make streaming work; Perch clears them when you sign out or clear the cache.</p>
 
-        <p><strong>When you add a link to a post</strong>, Perch fetches that page from your device to build the preview card, with its title, description and thumbnail. The site sees your IP address, but no cookies or sign-in details are sent.</p>
+        <p><strong>When you add a link to a post</strong>, Perch fetches that page from your device to build the preview card, with its title, description and thumbnail. The site sees your IP address, even if you never publish the post, but no cookies or sign-in details are sent. If you'd rather Perch didn't do this, turn off <strong>Link Previews</strong> in <strong class="path">Settings › Privacy &amp; Security</strong>.</p>
 
         <p><strong>When you open a link</strong>, it opens in a Safari view inside Perch, or in your default browser if you choose that in <strong class="path">Settings › General</strong>. Those websites have their own privacy policies. The in-app browser keeps its own cookies and history, separate from the Safari app, and you can erase them in <strong class="path">Settings › Advanced › Clear Browsing Data</strong>. Links to manage your account, such as creating an app password, open Bluesky's website.</p>
 
-        <p>If you turn on <strong>Strip Tracking Parameters</strong> in <strong class="path">Settings › General</strong>, Perch removes common tracking tags (such as <code>utm_</code> codes and click IDs) from web links before opening, copying or sharing them. It happens on your device, and it can't stop a website tracking you in other ways.</p>
+        <p>If you turn on <strong>Strip Tracking Parameters</strong> in <strong class="path">Settings › Privacy &amp; Security</strong>, Perch removes common tracking tags (such as <code>utm_</code> codes and click IDs) from web links before opening, copying or sharing them. It happens on your device, and it can't stop a website tracking you in other ways.</p>
 
         <h2 id="apple-features">Apple features<a class="anchor" href="#apple-features" aria-hidden="true" tabindex="-1">#</a></h2>
 
