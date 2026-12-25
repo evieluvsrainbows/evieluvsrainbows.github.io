@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cirrus — A Bluesky app made for the Mac</title>
+  <meta name="description" content="Cirrus is a native Bluesky client for Mac, with real menus, proper keyboard shortcuts, a sidebar and a toolbar. Free alpha for Apple silicon and macOS 15 or later.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#8fc4fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e2a5c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://evieluvsrainbows.github.io/cirrus/">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cirrus — A Bluesky app made for the Mac">
+  <meta property="og:description" content="A native Bluesky client for Mac that behaves the way you’d expect a Mac app to.">
+  <meta property="og:url" content="https://evieluvsrainbows.github.io/cirrus/">
+  <meta property="og:image" content="https://evieluvsrainbows.github.io/cirrus/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cirrus app icon beside the words: A Bluesky app made for the Mac.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cirrus", "operatingSystem": "macOS 15 or later", "applicationCategory": "SocialNetworkingApplication", "softwareVersion": "2027.1 Alpha 2.1", "url": "https://evieluvsrainbows.github.io/cirrus/", "downloadUrl": "https://github.com/evieluvsrainbows/Cirrus/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="./"><img src="assets/favicon.png" alt="" width="28" height="28">Cirrus</a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#shortcuts">Shortcuts</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#missing">What’s missing</a></li>
+        <li><a class="button small" href="https://github.com/evieluvsrainbows/Cirrus/releases/latest">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="sky" aria-hidden="true"><svg viewBox="0 0 1200 600"><path d="M-40 230C130 244 290 196 480 134" stroke-width="3.4"/><path d="M-40 241C130 255 290 201 466 137" stroke-width="3.0"/><path d="M-40 252C130 266 290 206 452 140" stroke-width="2.6"/><path d="M-40 263C130 277 290 211 438 143" stroke-width="2.2"/><path d="M-40 274C130 288 290 216 424 146" stroke-width="1.8"/><path d="M-40 285C130 299 290 221 410 149" stroke-width="1.4"/><path d="M-40 296C130 310 290 226 396 152" stroke-width="1.0"/><path d="M760 150C930 164 1090 116 1280 54" stroke-width="3.4"/><path d="M760 161C930 175 1090 121 1266 57" stroke-width="3.0"/><path d="M760 172C930 186 1090 126 1252 60" stroke-width="2.6"/><path d="M760 183C930 197 1090 131 1238 63" stroke-width="2.2"/><path d="M760 194C930 208 1090 136 1224 66" stroke-width="1.8"/><path d="M760 205C930 219 1090 141 1210 69" stroke-width="1.4"/><path d="M760 216C930 230 1090 146 1196 72" stroke-width="1.0"/></svg></div>
+      <div class="wrap">
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/icon-dark.png"><img class="icon" src="assets/icon-light.png" alt="" width="128" height="128"></picture>
+        <h1>A Bluesky app made for the Mac.</h1>
+        <p class="lede">Real menus, proper keyboard shortcuts, a sidebar and a toolbar. Cirrus behaves the way you’d expect a Mac app to.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/evieluvsrainbows/Cirrus/releases/latest">Download the alpha</a>
+          <a class="button quiet" href="#features">See what it does</a>
+        </div>
+        <p class="meta">Version 2027.1 Alpha 2.1 · Apple silicon · macOS 15 Sequoia or later</p>
+      </div>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/home-dark-1212.webp 1212w, assets/home-dark.webp 2424w" sizes="(min-width: 76rem) 76rem, 100vw">
+        <img class="shot" src="assets/home-light.webp" srcset="assets/home-light-1212.webp 1212w, assets/home-light.webp 2424w" sizes="(min-width: 76rem) 76rem, 100vw" width="2424" height="1824" fetchpriority="high" alt="The Cirrus window: a sidebar beside the Home feed, showing a photo post with a reply threaded under it, and a link card">
+      </picture>
+    </div>
+
+    <section class="block wrap" id="features" aria-labelledby="features-h">
+      <div class="head"><h2 id="features-h">The everyday things, done the Mac way.</h2><p>Read, post, reply and look after your profile, in a window that feels at home on your desktop.</p></div>
+      <div class="grid">
+        <article class="card reveal wide"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><h3>Read without losing your place</h3><p>Your Following feed, with replies threaded under the posts they answer. New posts wait behind a button, so the feed never jumps while you’re reading. Open any post to follow the conversation one branch at a time.</p></article>
+        <article class="card reveal wide"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><h3>Write, and keep your draft</h3><p>Post, reply and quote. If you quit, Cirrus crashes or you’re signed out halfway through, your draft is still there when you come back.</p></article>
+        <article class="card reveal "><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"/></svg><h3>Join in</h3><p>Like, repost, save and share. Follow people, and mute a thread when it gets to be too much.</p></article>
+        <article class="card reveal "><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1.200-4 4-6 7.500-6s6.300 2 7.500 6"/></svg><h3>Look around</h3><p>Go back and forward between profiles like in a browser. Edit your own, including links, picture and banner.</p></article>
+        <article class="card reveal "><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.700-8 9-4.800-1.300-8-4.500-8-9V6z"/></svg><h3>Stay comfortable</h3><p>Cirrus follows your Bluesky moderation settings and labelers, and you can mute or block people. It checks with you before a block, because blocks are public.</p></article>
+        <article class="card reveal" style="grid-column:1/-1"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><h3>Make it yours</h3><p>Pick light or dark, hide like, repost and reply counts, shorten <em>@name.bsky.social</em> to <em>@name</em>, or show exact dates. GIFs can autoplay or stay still, and you can leave replies, reposts or quotes out of your feed.</p></article>
+      </div>
+    </section>
+
+    <section class="block wrap" id="shortcuts" aria-labelledby="shortcuts-h">
+      <div class="head"><h2 id="shortcuts-h">Hands on the keyboard.</h2><p>Move around, pick a post and act on it without reaching for the mouse.</p></div>
+      <div class="keys">
+        <div class="card reveal"><h3>Getting around</h3><dl><div><dt>Home, Notifications, Search, Profile</dt><dd><kbd>⌘</kbd><kbd>1–4</kbd></dd></div><div><dt>Back and forward</dt><dd><kbd>⌘</kbd><kbd>[</kbd><kbd>]</kbd></dd></div><div><dt>Profile tabs</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Previous and next tab</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>[</kbd><kbd>]</kbd></dd></div><div><dt>Refresh</dt><dd><kbd>⌘</kbd><kbd>R</kbd></dd></div></dl></div>
+        <div class="card reveal"><h3>Posts</h3><dl><div><dt>New post</dt><dd><kbd>⌘</kbd><kbd>N</kbd></dd></div><div><dt>Send your post</dt><dd><kbd>⌘</kbd><kbd>↩</kbd></dd></div><div><dt>Select a post</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div><div><dt>Open its thread</dt><dd><kbd>↩</kbd></dd></div><div><dt>Deselect</dt><dd><kbd>Esc</kbd></dd></div><div><dt>Reply</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Repost</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Like</dt><dd><kbd>⌘</kbd><kbd>L</kbd></dd></div><div><dt>Save</dt><dd><kbd>⌘</kbd><kbd>D</kbd></dd></div></dl></div>
+        <div class="card reveal"><h3>Window</h3><dl><div><dt>Show the main window</dt><dd><kbd>⌘</kbd><kbd>0</kbd></dd></div><div><dt>Settings</dt><dd><kbd>⌘</kbd><kbd>,</kbd></dd></div><div><dt>Show or hide sidebar</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>S</kbd></dd></div><div><dt>Show or hide toolbar</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>T</kbd></dd></div><div><dt>Full screen</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>F</kbd></dd></div></dl></div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="install" aria-labelledby="install-h">
+      <div class="head"><h2 id="install-h">Installing Cirrus.</h2><p>Cirrus isn’t notarized by Apple yet, so your Mac will refuse to open it the first time. Here’s how to get past that.</p></div>
+      <ol class="steps">
+        <li class="card reveal"><h3>Move it to Applications</h3><p><a href="https://github.com/evieluvsrainbows/Cirrus/releases/latest">Download the latest alpha</a>, unzip it and drag <strong>Cirrus</strong> into your Applications folder.</p></li>
+        <li class="card reveal"><h3>Try to open it</h3><p>macOS will stop you. That’s expected for an app that hasn’t been notarized.</p></li>
+        <li class="card reveal"><h3>Choose Open Anyway</h3><p>Go to <strong>System Settings &gt; Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>.</p></li>
+      </ol>
+      <div class="two">
+        <div class="card reveal"><h3>Prefer Terminal?</h3><p>This does the same job as steps two and three.</p><div class="code"><code id="cmd-quarantine" tabindex="0">xattr -dr com.apple.quarantine /Applications/Cirrus.app</code><button class="copy" type="button" data-copy="cmd-quarantine" hidden>Copy</button></div></div>
+        <div class="card reveal"><h3>Check your download</h3><p>Every download comes with a <em>.sha256</em> file. Put both in one folder and run this there.</p><div class="code"><code id="cmd-checksum" tabindex="0">shasum -a 256 -c Cirrus-*.zip.sha256</code><button class="copy" type="button" data-copy="cmd-checksum" hidden>Copy</button></div></div>
+        <div class="card reveal"><h3>Signing in</h3><p>Use your handle or email and an <a href="https://bsky.app/settings/app-passwords">App Password</a>, which you can revoke whenever you like. Your main password works too, and custom hosting providers are supported. Your sign-in is stored in your Mac’s Keychain, and signing out removes it.</p></div>
+        <div class="card reveal"><h3>Updating</h3><p>Cirrus doesn’t update itself, so check the <a href="https://github.com/evieluvsrainbows/Cirrus/releases">releases page</a> now and then. Alphas, betas and release candidates are the ones to try; nightlies are newer but more likely to break. After updating, you may need to allow Keychain access or sign in again.</p></div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="missing" aria-labelledby="missing-h">
+      <div class="head"><h2 id="missing-h">What’s missing, honestly.</h2><p>Cirrus is still early, so you’ll want to keep another Bluesky app around for now. Open a topic to see what you’d notice.</p></div>
+      <div class="faq">
+        <details><summary>Planned</summary><ul><li>Notifications, including per-account post alerts (there’s only a placeholder for now)</li><li>Search, including its filters (also a placeholder)</li><li>Signing in without an App Password (OAuth)</li></ul></details>
+        <details><summary>Messages</summary><ul><li>Direct messages and group chats</li><li>Sending a post to a chat</li></ul></details>
+        <details><summary>Finding people and posts</summary><ul><li>Discover, trending topics, custom feeds and lists. Home is your Following feed only.</li><li>Starter packs and follow suggestions</li><li>Follower and following lists</li><li>Seeing who liked, reposted or quoted a post</li><li>Hashtags, cashtags and links to other posts open on Bluesky, not in Cirrus</li></ul></details>
+        <details><summary>Posting</summary><ul><li>Attaching photos, videos or GIFs</li><li>Link preview cards</li><li>Writing a whole thread in one go</li><li>Editing or pinning a post</li><li>Saving several drafts (only the interrupted one is kept)</li><li>Suggestions while you type an @mention</li><li>Choosing who can reply or quote, and adding content warnings</li></ul></details>
+        <details><summary>Reading and sharing</summary><ul><li>Browsing your saved posts</li><li>Playing videos (photos and videos open on Bluesky when clicked)</li><li>Translating posts, or saving a post as an image</li><li>Verification checkmarks, live badges and pinned posts on profiles</li><li>QR codes for sharing a profile</li></ul></details>
+        <details><summary>Safety and privacy</summary><ul><li>Reporting posts or accounts (use another Bluesky app for that)</li><li>The moderation inbox</li><li>Muted words, muting only reposts, and hiding individual posts or replies</li><li>Changing content filters or subscribing to labelers. Cirrus follows choices made elsewhere.</li><li>Privacy settings, such as staying out of Discover</li></ul></details>
+        <details><summary>Your account</summary><ul><li>Creating an account</li><li>Changing your handle, email, password or two-factor settings</li><li>Managing App Passwords</li><li>Using more than one account at a time</li></ul></details>
+      </div>
+    </section>
+
+    <section class="block wrap" aria-labelledby="feedback-h">
+      <div class="card cta reveal">
+        <h2 id="feedback-h">Found a bug? Have an idea?</h2>
+        <p>Choose <strong>Help &gt; Report a Problem</strong> or <strong>Help &gt; Request a Feature</strong> in Cirrus, or open an issue on GitHub. Issues are public, so never include a password.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/evieluvsrainbows/Cirrus/issues">Open an issue</a>
+          <a class="button quiet" href="https://bsky.app/profile/evieluvsrainbows.bsky.social">Say hello on Bluesky</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Evelyn Rose. Cirrus is an independent project and isn’t affiliated with Bluesky.</p>
+      <p><a href="/">More apps</a> · <a href="https://github.com/evieluvsrainbows/Cirrus">Cirrus on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
