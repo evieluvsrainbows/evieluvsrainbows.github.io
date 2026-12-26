@@ -1259,7 +1259,8 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   .log-entry, .release-entry { break-inside: avoid; }
   .log-date, .release-badge { position: static; box-shadow: none; }
   .release-entry::before { display: none; }
-  .log-entry.reveal, .release-entry.reveal { opacity: 1 !important; transform: none !important; }
+  /* Includes what hasn't been scrolled to yet. */
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   :is(.log-list, .log-legend) .tag { border: 1px solid currentColor; }
   .prose .summary, .prose .path { background: none; border: 0; padding: 0; }
   .prose .summary::before { display: none; }

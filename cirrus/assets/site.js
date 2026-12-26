@@ -30,7 +30,9 @@ menu.addEventListener("focusout", (event) => {
 });
 
 // Holds the page still behind the open menu, so Safari's toolbar can't move underneath it. The menu itself can still scroll.
+// Pinching on a trackpad arrives as a wheel event with ctrlKey set, and may still zoom.
 const hold = (event) => {
+  if (event.ctrlKey) return;
   const list = menu.querySelector("ul");
   const inList = list.contains(event.target) && list.scrollHeight > list.clientHeight;
   if (menu.open && getComputedStyle(menu).display !== "none" && !inList) event.preventDefault();

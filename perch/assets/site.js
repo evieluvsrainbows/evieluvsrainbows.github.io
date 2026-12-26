@@ -66,7 +66,8 @@
     }, true);
     // Hold the page still while the menu is open, so Safari's toolbar can't collapse or expand underneath it.
     // The panel itself may still scroll, on a short landscape screen.
-    const holdScroll = (e) => { if (isOpen() && !panel.contains(e.target)) e.preventDefault(); };
+    // Pinching on a trackpad arrives as a wheel event with ctrlKey set, and may still zoom.
+    const holdScroll = (e) => { if (isOpen() && !e.ctrlKey && !panel.contains(e.target)) e.preventDefault(); };
     document.addEventListener("touchmove", holdScroll, { passive: false });
     document.addEventListener("wheel", holdScroll, { passive: false });
     panel.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
@@ -95,22 +96,31 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  // Highlight the current section in the privacy policy's contents list.
+  // Highlight the current section in the contents list on the privacy policy and terms.
   const links = [...document.querySelectorAll(".toc a[href^='#']")];
-  if (links.length && "IntersectionObserver" in window) {
-    const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
-    const visible = new Set();
-    const spy = new IntersectionObserver((entries) => {
-      for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
-      const current = [...byId.keys()].find((id) => visible.has(id));
-      if (!current) return;
+  const headings = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+  if (headings.length) {
+    let queued = false;
+    const mark = () => {
+      queued = false;
+      // The first heading in the upper part of the window, or else the one that was last scrolled past.
+      let current;
+      for (const h of headings) {
+        const r = h.getBoundingClientRect();
+        if (r.top >= window.innerHeight * 0.4) break;
+        current = h;
+        if (r.bottom > 90) break;
+      }
       links.forEach((a) => {
-        const on = a === byId.get(current);
+        const on = !!current && a.getAttribute("href") === `#${current.id}`;
         a.classList.toggle("active", on);
         on ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
       });
-    }, { rootMargin: "-90px 0px -60% 0px" });
-    byId.forEach((_, id) => { const h = document.getElementById(id); if (h) spy.observe(h); });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    mark();
   }
 
   // Privacy page: reading progress bar.

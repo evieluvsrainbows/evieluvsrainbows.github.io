@@ -197,7 +197,7 @@ def render(name, doc, title, effective, blocks, toc):
   <meta property="og:image" content="https://evieluvsrainbows.github.io/perch/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/site.js" defer></script>
+  <script src="../assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="doc-page">
   <!-- Generated from Perch's {doc["src"]} by perch/_tools/build_docs.py. Edit the text there and rebuild, rather than editing this file. -->

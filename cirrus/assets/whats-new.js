@@ -68,6 +68,7 @@ function apply() {
   const words = plain(query).split(/\s+/).filter(Boolean);
   const matches = (text) => words.every((word) => text.includes(word));
   const active = words.length > 0 || kind !== "all";
+  const starting = active && !before;
   if (active) before ??= new Map(groups.flatMap((r) => r.groups.map(({ group }) => [group, group.open])));
   document.documentElement.classList.toggle("filtering", active);
 
@@ -88,12 +89,14 @@ function apply() {
         if (!topic.hidden) shown++;
         inGroup += inTopic;
       }
+      const wasHidden = group.hidden;
       group.hidden = !(wanted && shown);
       if (count) count.textContent = words.length ? `${inGroup} of ${total}` : total;
       if (group.hidden) continue;
       any = true;
       found += inGroup;
-      if (active) group.open = true;
+      // Only as it appears, so that a group closed by hand stays closed while the search changes.
+      if (starting || (active && wasHidden)) group.open = true;
     }
     release.hidden = active && !any;
     links.get(release.id).parentElement.hidden = release.hidden;
