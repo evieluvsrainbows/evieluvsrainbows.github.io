@@ -9,18 +9,18 @@
 .intro .lede { margin-inline: 0; }
 .intro .meta { margin-top: 1rem; }
 
-.versions { position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow-y: auto; }
+.versions { position: sticky; top: 5rem; max-height: calc(100dvh - 6rem); overflow-y: auto; }
 .versions ul { list-style: none; margin: 0; padding: 3px; font-size: .9rem; }
 .versions small { display: block; font-size: .75rem; font-weight: 400; color: var(--muted); }
 .versions a { display: block; padding: .35rem .8rem; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; white-space: nowrap; }
-.versions a:hover { color: var(--ink); }
+@media (hover: hover) { .versions a:hover { color: var(--ink); } }
 .versions a[aria-current="true"] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
 
 .release { padding-bottom: 3.5rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
 .release:last-child { margin-bottom: 0; border-bottom: 0; padding-bottom: 0; }
 .release h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font-size: clamp(1.6rem, 3.5vw, 2.1rem); }
 .release h2 a { color: inherit; text-decoration: none; }
-.release h2 a:hover { text-decoration: underline; }
+@media (hover: hover) { .release h2 a:hover { text-decoration: underline; } }
 .badge { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 999px; background: var(--button); color: #fff; }
 .release header .meta { margin-top: .35rem; }
 .summary { margin-block: 1.1rem 1.5rem; font-size: 1.12rem; }
@@ -55,6 +55,7 @@ code { font: .88em var(--mono); background: var(--line); padding: .1em .35em; bo
   .versions small { display: none; }
   .versions a { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 }
+@media (pointer: coarse) { .versions a { padding-block: .6rem; } }
 @media (max-width: 40rem) {
   .highlights { grid-template-columns: 1fr; }
 }

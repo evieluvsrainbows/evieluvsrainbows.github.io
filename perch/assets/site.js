@@ -44,23 +44,11 @@
     nav.parentElement.append(panel);
 
     const header = nav.closest(".site-header");
-    // Gives Safari a dimmed colour for the status bar while the menu is open: see .menu-statusbar in style.css.
-    const statusbar = document.createElement("div");
-    statusbar.className = "menu-statusbar";
-    statusbar.setAttribute("aria-hidden", "true");
-    header.prepend(statusbar);
-    let closingTimer;
     const setOpen = (open, { focusButton = false } = {}) => {
       button.setAttribute("aria-expanded", String(open));
       button.querySelector(".visually-hidden").textContent = open ? "Close menu" : "Menu";
       // On <html>: style.css dims the page and holds taps while it is set.
-      const root = document.documentElement;
-      const wasOpen = root.classList.contains("menu-open");
-      root.classList.toggle("menu-open", open);
-      // Keeps the status bar layer a moment after closing, so Safari re-tints the status bar (see style.css).
-      clearTimeout(closingTimer);
-      root.classList.toggle("menu-closing", wasOpen && !open);
-      if (wasOpen && !open) closingTimer = setTimeout(() => root.classList.remove("menu-closing"), 600);
+      document.documentElement.classList.toggle("menu-open", open);
       if (!open) panel.classList.remove("settled");
       if (open) panel.querySelector("a")?.focus({ preventScroll: true });
       else if (focusButton) button.focus();

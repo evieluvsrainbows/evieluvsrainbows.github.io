@@ -14,6 +14,8 @@
   --radius: 22px;
   --wrap: 68rem;
   --nav: 4rem;
+  --scrim: light-dark(#0b183052, #0000008c);
+  --dim: 32%;
   /* Wide enough to clear the notch on a phone held sideways. */
   --gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -58,7 +60,6 @@ p { margin: 0; text-wrap: pretty; }
 /* On narrow windows the links move into this menu. */
 .menu { display: none; background: none; border: 0; }
 .menu summary { padding: .6rem; border-radius: 50%; }
-.menu summary:hover { background: none; border-radius: 50%; }
 .menu summary::after, .menu[open] summary::after { content: none; }
 .menu svg { display: block; flex: none; max-width: none; width: 1.55rem; height: 1.55rem; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .menu path { transform-origin: center; transition: transform .25s ease; }
@@ -67,8 +68,6 @@ p { margin: 0; text-wrap: pretty; }
 /* Tints the bar while the menu is open, even at the top of the page. */
 .menu::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--bg) 76%, transparent); opacity: 0; transition: opacity .2s ease; }
 .menu[open]::after { opacity: 1; }
-/* Dims the page behind the menu. The pointer cursor is what makes iPhones report taps on it. */
-.menu[open]::before { content: ""; position: fixed; inset: 0; z-index: -2; background: light-dark(#0b183052, #0000008c); cursor: pointer; }
 .nav .menu ul { position: absolute; inset: calc(100% + .5rem) calc(var(--gutter) - .5rem) auto; max-height: calc(100dvh - var(--nav) - 1.25rem - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; padding: .5rem; background: var(--solid); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .nav .menu li a { padding: .75rem 1rem; border-radius: 14px; font-size: 1.15rem; color: var(--ink); }
 .nav .menu li a[aria-current] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
@@ -81,9 +80,32 @@ p { margin: 0; text-wrap: pretty; }
 /* High-contrast modes drop backgrounds, so the current link gets an outline. */
 @media (forced-colors: active) { .nav li a[aria-current] { outline: 1px solid; outline-offset: -1px; } }
 
+/* On touchscreens the bar floats clear of the top edge. Safari on iPhone and iPad then lets the page scroll behind the
+   status bar, under its own blur. A bar (or anything fixed) touching that edge makes it paint a solid block there instead. */
+@media (hover: none) {
+  :root { --nav: 3.5rem; --float: .75rem; }
+  /* Above the top of the page Safari shows the page colour, so there it's the sky's. The body paints the real page colour as an
+     image, since Safari would prefer a plain colour on it. */
+  html { background: var(--bg); }
+  body { display: flow-root; isolation: isolate; background: linear-gradient(var(--bg), var(--bg)); }
+  .nav { top: var(--float); width: min(100% - 2 * var(--gutter) + 1rem, var(--wrap)); margin: var(--float) auto 0; }
+  .nav .wrap { width: auto; padding-inline: .9rem; margin: 0; }
+  .nav::before { inset: 0; -webkit-mask-image: none; mask-image: none; }
+  .nav::before, .nav::after, .menu::after { border-radius: 999px; }
+  .nav::after { border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .nav .menu ul { inset-inline: 0; }
+  .hero .sky { top: calc(-1 * var(--nav) - var(--float)); }
+  @supports (animation-timeline: scroll()) {
+    html { animation: sky linear both; animation-timeline: scroll(root); animation-range: 0 4rem; }
+    @keyframes sky { from { background-color: var(--sky-top); } }
+  }
+  html:has(.menu[open]) { animation: none; background-color: color-mix(in srgb, var(--sky-top), light-dark(#0b1830, #000) var(--dim)); }
+}
+
 /* Buttons */
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .7rem 1.5rem; border-radius: 999px; font-weight: 600; text-decoration: none; background: var(--button); color: #fff; box-shadow: inset 0 1px 0 #ffffff40, 0 8px 20px -8px #0f66e0b3; transition: transform .15s, filter .15s; }
-.button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+@media (hover: hover) { .button:hover { filter: brightness(1.08); transform: translateY(-1px); } }
+.button:active { filter: brightness(.94); transform: scale(.98); }
 .button.quiet { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .button.small { min-height: 2.1rem; padding: .3rem 1rem; font-size: .88rem; }
 
@@ -97,7 +119,7 @@ button.button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .sky { position: absolute; inset: calc(-1 * var(--nav)) 0 0; z-index: -1; overflow: hidden; background: linear-gradient(to bottom, var(--sky-top), var(--bg) 88%); }
 .sky svg { position: absolute; top: 3rem; left: 50%; width: max(100%, 70rem); max-width: none; translate: -50% 0; fill: none; stroke: light-dark(#ffffff, #a9cdff); stroke-linecap: round; opacity: .85; mask-image: linear-gradient(to right, #000 20%, transparent 40%, transparent 63%, #000 82%); }
 /* light-dark() only takes colors, so the opacity needs a query. */
-@media (prefers-color-scheme: dark) { .sky svg { opacity: .28; } }
+@media (prefers-color-scheme: dark) { .sky svg { opacity: .28; } :root { --dim: 55%; } }
 .hero .icon { width: 128px; height: 128px; filter: drop-shadow(0 16px 24px #0a3d8c40); }
 .hero h1 { font-size: clamp(2.6rem, 7.5vw, 5rem); letter-spacing: -.038em; max-width: 13ch; margin: 1rem auto 1.1rem; }
 .lede { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 36rem; margin-inline: auto; }
@@ -106,7 +128,7 @@ button.button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .meta { font-size: .875rem; color: var(--muted); }
 .early { font-size: .875rem; margin-top: .35rem; color: var(--muted); }
 .early strong { color: var(--ink); }
-.shot { display: block; width: min(100% - 1rem, 76rem); height: auto; margin: 1rem auto 0; }
+.shot { display: block; width: min(100% - 2 * max(.5rem, env(safe-area-inset-left), env(safe-area-inset-right)), 76rem); height: auto; margin: 1rem auto 0; }
 
 /* Sections */
 section.block { padding-block: clamp(3.5rem, 8vw, 6.5rem) 0; }
@@ -158,7 +180,15 @@ h4 { margin: 0; font-size: 1.05rem; line-height: 1.2; letter-spacing: -.01em; }
 .code { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; padding: .5rem .5rem .5rem 1rem; border-radius: 12px; background: #0b1426; color: #e6efff; border: 1px solid #ffffff1a; }
 .code code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: .82rem/1.8 var(--mono); }
 .copy { flex: none; cursor: pointer; font: inherit; font-size: .8rem; font-weight: 600; line-height: 1; color: #fff; background: #ffffff1f; border: 0; border-radius: 8px; padding: .55rem .75rem; }
-.copy:hover { background: #ffffff33; }
+@media (hover: hover) { .copy:hover { background: #ffffff33; } }
+.copy:active { background: #ffffff40; }
+/* Finger-sized on touchscreens. */
+@media (pointer: coarse) {
+  .copy { min-height: 2.75rem; padding-inline: 1rem; }
+  .brand { min-height: 2.75rem; }
+  .button.small, .nav .button.small { min-height: 2.75rem; }
+  .nav .wrap > ul a { padding-block: .65rem; }
+}
 
 /* Disclosure lists */
 .faq { display: grid; gap: .6rem; }
@@ -167,7 +197,7 @@ summary { cursor: pointer; list-style: none; display: flex; justify-content: spa
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; line-height: 1; color: var(--accent); }
 details[open] summary::after { content: "−"; }
-summary:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 15px; }
+@media (hover: hover) { summary:not(.menu *):hover { background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 15px; } }
 details ul { margin: 0; padding: 0 1.3rem 1.2rem 2.4rem; color: var(--muted); }
 
 .inside { padding: 0 1.3rem 1.3rem; }
@@ -209,10 +239,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   details[open]::details-content { block-size: auto; }
   .menu::details-content { transition: none; }
   .menu[open] ul { transition: opacity .2s ease, translate .25s ease; }
-  .menu[open]::before { transition: opacity .2s ease; }
+  body:has(.menu[open])::after { transition: opacity .2s ease; }
   @starting-style {
     .menu[open] ul { opacity: 0; translate: 0 -.6rem; }
-    .menu[open]::before { opacity: 0; }
+    body:has(.menu[open])::after { opacity: 0; }
   }
   @supports (animation-timeline: view()) {
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
@@ -228,7 +258,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .nav::after, .menu::after { background: var(--bg); }
 }
 @media (max-width: 54rem) {
-  html:has(.menu[open]) { overflow: hidden; }
+  /* Dims the page behind the menu. It covers the whole page rather than being fixed to the screen: Safari paints solid
+     bands behind its floating bars for a fixed layer, and leaves them there after it's gone. */
+  body:has(.menu[open]) { position: relative; }
+  body:has(.menu[open])::after { content: ""; position: absolute; inset: 0; z-index: 9; background: var(--scrim); pointer-events: none; }
+  /* While the menu is open, taps on the page only close it (site.js). The pointer cursor is what makes iPhones report them. */
+  html:has(.menu[open]) { cursor: pointer; }
+  body:has(.menu[open]) :is(main, footer, .versions, .intro) { pointer-events: none; user-select: none; -webkit-user-select: none; }
   .nav .wrap { grid-template-columns: auto 1fr; }
   .nav .wrap > ul { display: none; }
   .nav-end { grid-column: 2; }

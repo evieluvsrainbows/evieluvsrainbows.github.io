@@ -82,7 +82,7 @@ h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) { a:hover { text-decoration-thickness: 2px; } }
 
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
 
@@ -102,24 +102,16 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Sky backdrop ---------- */
 
-/* Safari (iOS 26 and later) draws pages edge to edge under its translucent floating toolbars, and tints the
-   strips around them with one solid colour per edge, taken from a fixed element touching that edge or else
-   the page colour. It can't sample a gradient. Fixed layers are clipped to the visible viewport, which grows
-   and shrinks as the toolbar collapses, while page content carries on underneath. So:
-   - <html> holds the page colour, which equals the bottom of the sky, for everything beyond the fixed layers;
-   - the sky gradient and glows are fixed layers pinned to that viewport (inset: 0), so they end where it ends
-     instead of being cut off part-way through a fade;
-   - the glows fade out well before every edge, so each edge is plain gradient whatever size the viewport is,
-     including side-column layouts (vertical tabs, iPhone Duo's outer screen);
-   - a 1px fixed strip at the top hands Safari the sky's top colour. */
-body::before, body::after {
-  content: ""; position: fixed; left: 0; right: 0; top: 0; pointer-events: none;
-}
+/* Safari (iOS 26 and later) draws pages edge to edge, with content scrolling behind the status bar and its floating
+   toolbars. Anything fixed to an edge makes it paint a solid block there instead. So on touchscreens the sky is part of
+   the page and scrolls with it, the header floats clear of the top edge, and <html> holds the colour shown beyond the
+   page: the sky's top colour at the very top, then the page colour. Elsewhere the sky stays put behind the page. */
+body { position: relative; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; }
 body::before {
   z-index: -2; bottom: 0;
   background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 70%);
 }
-body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
 .sky {
   position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
   --fade-y: linear-gradient(180deg, transparent 0, #000 140px, #000 55%, transparent 88%);
@@ -137,6 +129,17 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
 .sky span:nth-child(2) { width: 440px; height: 440px; right: -100px; top: 120px; background: var(--orb-b); animation-duration: 34s; animation-delay: -8s; }
 .sky span:nth-child(3) { width: 380px; height: 380px; left: 35%; top: 55%; background: var(--orb-c); animation-duration: 40s; animation-delay: -16s; }
 
+@media (hover: none) {
+  /* The page colour, over <html>'s. An image, as Safari would take a plain colour here for its bars instead. */
+  body { isolation: isolate; background: linear-gradient(var(--sky-bottom), var(--sky-bottom)); }
+  body::before, .sky { position: absolute; bottom: auto; height: 100svh; }
+  @supports (animation-timeline: scroll()) {
+    html { animation: sky linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
+    @keyframes sky { from { background-color: var(--sky-top); } }
+  }
+  html.menu-open { animation: none; background-color: color-mix(in srgb, var(--sky-top), rgb(7 13 31) 28%); }
+}
+
 @keyframes drift {
   0% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(60px, 40px) scale(1.08); }
@@ -147,8 +150,8 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
 /* ---------- Header ---------- */
 
 .site-header {
-  position: sticky; top: 0; z-index: 50;
-  padding-top: calc(14px + env(safe-area-inset-top));
+  position: sticky; top: calc(14px + env(safe-area-inset-top)); z-index: 50;
+  margin-top: calc(14px + env(safe-area-inset-top)); /* not padding: it has to stay clear of the top edge */
 }
 .nav {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -172,7 +175,7 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
   color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500;
   white-space: nowrap;
 }
-.nav-links a:hover { color: var(--text); background: var(--surface-border); }
+@media (hover: hover) { .nav-links a:hover { color: var(--text); background: var(--surface-border); } }
 .nav-links a[aria-current="page"] { color: var(--text); }
 
 @media (max-width: 560px) {
@@ -195,7 +198,7 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
   color: var(--text); background: var(--surface-border); border: 0;
   transition: background-color .15s ease, transform .15s ease;
 }
-.menu-btn:hover { background: rgba(26, 130, 250, 0.14); }
+@media (hover: hover) { .menu-btn:hover { background: rgba(26, 130, 250, 0.14); } }
 .menu-btn:active { transform: scale(0.94); }
 .menu-icon { position: relative; width: 18px; height: 12px; }
 .menu-icon span {
@@ -245,7 +248,7 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
   border-radius: 18px; color: var(--text); text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
   transition: background-color .15s ease;
 }
-.site-menu a:hover { background: var(--surface-border); }
+@media (hover: hover) { .site-menu a:hover { background: var(--surface-border); } }
 .site-menu a:focus-visible { outline-offset: -3px; border-radius: 18px; }
 .site-menu a[aria-current="page"] { background: rgba(26, 130, 250, 0.12); color: var(--link); }
 .menu-tile {
@@ -263,45 +266,20 @@ body::after { z-index: -1; height: 1px; background-color: var(--sky-top); }
 .menu-chev { flex: none; width: 18px; height: 18px; color: var(--text-3); }
 .site-menu a[aria-current="page"] .menu-chev { color: currentColor; }
 
-/* Dims the page behind the open menu; tapping anywhere outside it closes the menu (site.js).
-   Safari (iOS 26 and later) paints a solid band behind its floating bars, hiding the page there, when it finds a layer
-   pinned to the viewport (fixed, or inside the sticky header) at the bottom edge. It finds them by hit-testing along
-   the edges, and content blockers can make it more eager. So the dimming is a box-shadow, which is painted but can't
-   be hit, spread from an empty strip at the top of the sticky header far enough to cover the whole screen, including
-   under a collapsed or expanded toolbar. (A filter on the page doesn't work either: Safari leaves the part drawn under
-   its toolbar unfiltered.) The page colour stays as it is, since the shadow already dims it.
-   Safari tints the status bar from the first solid colour it finds at the top edge, and re-samples straight away
-   when a layer in the sticky header gains one. So while the menu is open, a layer at the top of the header
-   (.menu-statusbar, a real element: Safari ignores pseudo-elements here) carries the sky's top
-   colour dimmed by the same 28%: the status bar dims in step with the page.
-   It fades out just below the status bar, so it doesn't show as a band on the page. */
-.site-header::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; z-index: -1; pointer-events: none;
-  box-shadow: 0 0 0 200vmax var(--scrim); opacity: 0;
-  transition: opacity .3s ease;
+/* Dims the page behind the open menu; tapping anywhere outside it closes the menu (site.js). It covers the page rather
+   than being fixed to the screen, so that it reaches behind Safari's bars. The page can't scroll while it's open. */
+body::after {
+  content: ""; position: absolute; inset: 0; z-index: 40; pointer-events: none;
+  background: var(--scrim); opacity: 0; transition: opacity .3s ease;
 }
-html.menu-open .site-header::before { opacity: 1; }
+html.menu-open body::after { opacity: 1; }
 html.menu-open main, html.menu-open .site-footer { pointer-events: none; user-select: none; -webkit-user-select: none; }
 html { --scrim: rgba(7, 13, 31, 0.28); }
-.menu-statusbar {
-  /* Spans the header, as Safari wants a layer covering its whole top bar area, and fades out below the status bar
-     so it blends into the dimmed sky. Safari reads the background colour, not the masked pixels. Hit-testable on
-     purpose: Safari finds the colour by hit-testing. */
-  position: absolute; inset: 0; display: none;
-  -webkit-mask-image: linear-gradient(#000 calc(env(safe-area-inset-top) + 24px), transparent);
-  mask-image: linear-gradient(#000 calc(env(safe-area-inset-top) + 24px), transparent);
-}
-/* While closing, it fades back to the plain sky colour with the page, so Safari re-tints the status bar to match,
-   and only then goes away: Safari re-samples when a coloured layer appears or changes, not when it disappears. */
-html.menu-open .menu-statusbar, html.menu-closing .menu-statusbar { display: block; background-color: var(--sky-top); transition: background-color .3s ease; }
-html.menu-open .menu-statusbar { background-color: color-mix(in srgb, var(--sky-top), rgb(7 13 31) 28%); }
-@starting-style { html.menu-open .menu-statusbar { background-color: var(--sky-top); } }
-
 @media (prefers-reduced-motion: reduce) {
   /* Opens and closes in place, with no movement. */
   .site-menu, .menu-open .site-menu { transform: none; clip-path: none; transition: none; }
   .site-menu li, .menu-open .site-menu li { opacity: 1; transform: none; transition: none; }
-  .site-header::before, .menu-statusbar { transition: none !important; }
+  body::after { transition: none; }
   .menu-icon span { transition-duration: 0s; }
 }
 
@@ -323,13 +301,13 @@ html.menu-open .menu-statusbar { background-color: color-mix(in srgb, var(--sky-
   border: 1px solid transparent;
   transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
 }
-.btn:hover { transform: translateY(-1px); }
+@media (hover: hover) { .btn:hover { transform: translateY(-1px); } }
 .btn:active { transform: translateY(0) scale(0.98); }
 .btn-primary {
   color: #fff; background: var(--brand);
   box-shadow: 0 8px 24px -8px rgba(26, 130, 250, 0.7);
 }
-.btn-primary:hover { background: var(--brand-strong); }
+@media (hover: hover) { .btn-primary:hover { background: var(--brand-strong); } }
 .btn-static { cursor: default; }
 .btn-static:hover, .btn-static:active { transform: none; }
 .btn-static.btn-primary:hover { background: var(--brand); }
@@ -666,7 +644,7 @@ section { scroll-margin-top: calc(96px + env(safe-area-inset-top)); }
   transition: transform .2s ease;
 }
 .faq-item[open] summary::after { transform: rotate(180deg); }
-.faq-item summary:hover { color: var(--link); }
+@media (hover: hover) { .faq-item summary:hover { color: var(--link); } }
 .faq-item summary:focus-visible { outline-offset: -3px; border-radius: var(--radius-md); }
 .faq-answer { padding: 0 22px 18px; }
 .faq-answer p { margin: 0; color: var(--text-2); }
@@ -724,7 +702,7 @@ section { scroll-margin-top: calc(96px + env(safe-area-inset-top)); }
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   transition: background-color .15s ease, color .15s ease;
 }
-.fx-jump a:hover { color: var(--text); background: var(--surface-solid); }
+@media (hover: hover) { .fx-jump a:hover { color: var(--text); background: var(--surface-solid); } }
 
 /* Each category: a heading column that stays in view beside its cards on wide screens. */
 .fx-section {
@@ -841,7 +819,7 @@ kbd {
 }
 .log-status li:has(a) { padding: 0; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .log-status a { color: var(--link); transition: background-color .15s ease; }
-.log-status a:hover { background: var(--surface-solid); }
+@media (hover: hover) { .log-status a:hover { background: var(--surface-solid); } }
 .log-status svg { width: 16px; height: 16px; flex: none; color: var(--brand); }
 .log-pulse {
   position: relative; width: 9px; height: 9px; border-radius: 50%; background: #2fbf71; flex: none;
@@ -903,7 +881,7 @@ kbd {
   box-shadow: var(--shadow); color: inherit; text-decoration: none;
   transition: border-color .15s ease, transform .15s ease;
 }
-.log-date:hover { border-color: rgba(26, 130, 250, 0.45); transform: translateY(-1px); }
+@media (hover: hover) { .log-date:hover { border-color: rgba(26, 130, 250, 0.45); transform: translateY(-1px); } }
 .log-date time { display: flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1; }
 .log-day { font-family: var(--font-round); font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
 .log-mon { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
@@ -939,7 +917,7 @@ kbd {
 
 /* "Last update" links to the newest day, but reads like the status beside it. */
 .log-status a[href^="#"] { color: var(--text-2); }
-.log-status a[href^="#"]:hover { color: var(--text); }
+@media (hover: hover) { .log-status a[href^="#"]:hover { color: var(--text); } }
 
 @media (max-width: 640px) {
   .log-hero { padding: 44px 0 24px; }
@@ -983,7 +961,7 @@ kbd {
   box-shadow: var(--shadow); color: inherit; text-decoration: none; line-height: 1;
   transition: border-color .15s ease, transform .15s ease;
 }
-.release-badge:hover { border-color: rgba(26, 130, 250, 0.45); transform: translateY(-1px); }
+@media (hover: hover) { .release-badge:hover { border-color: rgba(26, 130, 250, 0.45); transform: translateY(-1px); } }
 .release-ver {
   font-family: var(--font-round); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
 }
@@ -1013,7 +991,7 @@ kbd {
   font-size: 15px; color: var(--text-2);
 }
 .release-more a { color: var(--link); font-weight: 600; text-decoration: none; }
-.release-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .release-more a:hover { text-decoration: underline; text-underline-offset: 3px; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .release-entry:target .release-card, .release-entry:target .release-badge { animation: log-target 2.6s ease-out; }
@@ -1048,13 +1026,13 @@ kbd {
   padding: 28px; color: inherit; text-decoration: none;
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.app-card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(18,21,46,.05), 0 20px 50px -16px rgba(18,21,46,.25); }
+@media (hover: hover) { .app-card:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(18,21,46,.05), 0 20px 50px -16px rgba(18,21,46,.25); } }
 .app-card img { width: 88px; height: 88px; filter: drop-shadow(0 10px 20px rgba(255, 94, 58, .3)); }
 .app-card h2 { margin: 0 0 6px; font-family: var(--font-round); font-size: 26px; letter-spacing: -0.02em; }
 .app-card p { margin: 0 0 12px; color: var(--text-2); }
 .app-card-cta { display: inline-flex; align-items: center; gap: 6px; color: var(--link); font-weight: 600; font-size: 15px; }
 .app-card-cta svg { width: 16px; height: 16px; transition: transform .2s ease; }
-.app-card:hover .app-card-cta svg { transform: translateX(3px); }
+@media (hover: hover) { .app-card:hover .app-card-cta svg { transform: translateX(3px); } }
 @media (max-width: 560px) {
   .home { padding-top: 64px; }
   .app-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
@@ -1080,7 +1058,7 @@ kbd {
 }
 .footer-inner nav ul { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 0; padding: 0; }
 .footer-inner a { color: var(--text-2); text-decoration: none; }
-.footer-inner a:hover { color: var(--text); text-decoration: underline; }
+@media (hover: hover) { .footer-inner a:hover { color: var(--text); text-decoration: underline; } }
 .disclaimer { margin: 12px 0 0; font-size: 13px; }
 
 /* Phones: links first, as a centred cluster of easy-to-tap pills, then the copyright beneath. */
@@ -1096,7 +1074,7 @@ kbd {
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     transition: background-color .15s ease;
   }
-  .footer-inner nav a:hover { text-decoration: none; background: var(--surface-solid); }
+  @media (hover: hover) { .footer-inner nav a:hover { text-decoration: none; background: var(--surface-solid); } }
   .footer-inner nav a[aria-current="page"] { color: var(--link); background: rgba(26, 130, 250, 0.12); border-color: transparent; }
   .footer-inner > div, .footer-inner > span { max-width: 30em; margin-inline: auto; line-height: 1.5; }
   .disclaimer { margin-top: 6px; }
@@ -1110,6 +1088,10 @@ kbd {
 .read-progress span {
   display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(var(--progress, 0));
   background: linear-gradient(90deg, var(--brand), #7b6cff 60%, var(--sun-2));
+}
+/* On touchscreens content scrolls behind the status bar, so the line runs along the bottom of the header instead. */
+@media (hover: none) {
+  .read-progress { top: calc(68px + env(safe-area-inset-top)); left: 50px; right: 50px; border-radius: 3px; overflow: hidden; }
 }
 
 .doc-hero { padding: 56px 0 36px; text-align: center; }
@@ -1135,7 +1117,7 @@ kbd {
 .doc-meta li:has(.link-btn) { padding: 0; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .doc-meta svg { width: 16px; height: 16px; flex: none; color: var(--brand); }
 .link-btn { cursor: pointer; transition: background-color .15s ease, color .15s ease; }
-.link-btn:hover { color: var(--text); background: var(--surface-solid); }
+@media (hover: hover) { .link-btn:hover { color: var(--text); background: var(--surface-solid); } }
 html:not(.js) .doc-meta li:has([data-print]) { display: none; }
 
 .doc-layout {
@@ -1163,7 +1145,7 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   content: counter(toc, decimal-leading-zero);
   flex: none; width: 1.6em; color: var(--text-3); font-variant-numeric: tabular-nums; font-size: 12.5px; padding-top: 1px;
 }
-.toc a:hover { background: var(--surface-border); color: var(--text); }
+@media (hover: hover) { .toc a:hover { background: var(--surface-border); color: var(--text); } }
 .toc a.active { background: rgba(26, 130, 250, 0.12); color: var(--link); font-weight: 600; }
 .toc a.active::before { color: var(--link); }
 @media (min-width: 961px) {
@@ -1187,7 +1169,7 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   margin-left: .4em; color: var(--text-3); text-decoration: none; font-weight: 500;
   opacity: 0; transition: opacity .15s ease;
 }
-.prose h2:hover .anchor { opacity: 1; }
+@media (hover: hover) { .prose h2:hover .anchor { opacity: 1; } }
 @media (hover: none) { .prose h2 .anchor { display: none; } }
 .prose p, .prose li { color: var(--text-2); }
 .prose strong { color: var(--text); font-weight: 650; }
@@ -1196,9 +1178,10 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
 .prose li { margin: .5em 0; padding-left: .2em; }
 .prose li::marker { color: var(--brand); }
 .prose a[href^="http"]::after {
-  content: "↗"; display: inline-block; margin-left: .15em; font-size: .8em; text-decoration: none;
+  content: "↗\FE0E"; /* the selector stops iPhones drawing it as an emoji */ display: inline-block; margin-left: .15em; font-size: .8em; text-decoration: none;
 }
 .prose code {
+  overflow-wrap: anywhere; /* long record names would otherwise widen the page on phones */
   font: 0.86em ui-monospace, "SF Mono", Menlo, monospace;
   padding: .15em .45em; border-radius: 6px; background: var(--surface-border); color: var(--text);
 }
@@ -1244,6 +1227,17 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   50% { transform: rotate(2.5deg) translateY(-10px); }
 }
 
+/* ---------- Touch ---------- */
+
+/* Finger-sized targets on touchscreens. */
+@media (pointer: coarse) {
+  .menu-btn { width: 44px; height: 44px; }
+  .nav .brand { min-height: 44px; }
+  .toc a { padding-block: 12px; }
+  .fx-jump a { padding-block: 10px; }
+  .link-btn, .log-status a, .back-to-top { min-height: 44px; }
+}
+
 /* ---------- Print ---------- */
 
 @media print {
@@ -1282,7 +1276,7 @@ html:not(.js) .doc-meta li:has([data-print]) { display: none; }
   .feature.wide { grid-column: span 2; }
   .a11y { grid-template-columns: 1fr; gap: 20px; }
   .privacy-band { grid-template-columns: 1fr; padding: 36px; gap: 32px; }
-  .doc-layout { grid-template-columns: 1fr; gap: 16px; }
+  .doc-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .toc { position: static; max-height: none; padding: 0; }
   .toc summary { min-height: 48px; padding: 14px 22px; cursor: pointer; }
   .toc ol { margin: 0; padding: 0 14px 14px; }

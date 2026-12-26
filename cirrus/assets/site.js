@@ -29,6 +29,15 @@ menu.addEventListener("focusout", (event) => {
   if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
 });
 
+// Holds the page still behind the open menu, so Safari's toolbar can't move underneath it. The menu itself can still scroll.
+const hold = (event) => {
+  const list = menu.querySelector("ul");
+  const inList = list.contains(event.target) && list.scrollHeight > list.clientHeight;
+  if (menu.open && getComputedStyle(menu).display !== "none" && !inList) event.preventDefault();
+};
+document.addEventListener("touchmove", hold, { passive: false });
+document.addEventListener("wheel", hold, { passive: false });
+
 // Phones and tablets can't use a Mac download, so they get a way to send themselves the page.
 const share = document.querySelector(".share");
 if (matchMedia("(hover: none) and (pointer: coarse)").matches && (navigator.share || navigator.clipboard)) {
