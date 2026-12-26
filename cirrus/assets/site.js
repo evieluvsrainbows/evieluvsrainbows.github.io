@@ -1,6 +1,7 @@
 // Copy buttons. They stay hidden when the clipboard isn't available.
 for (const button of document.querySelectorAll("[data-copy]")) {
   if (!navigator.clipboard) continue;
+  let reset;
   button.hidden = false;
   button.addEventListener("click", async () => {
     try {
@@ -9,7 +10,8 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     } catch {
       button.textContent = "Select and copy";
     }
-    setTimeout(() => (button.textContent = "Copy"), 2000);
+    clearTimeout(reset);
+    reset = setTimeout(() => (button.textContent = "Copy"), 2000);
   });
 }
 
@@ -23,6 +25,9 @@ document.addEventListener("keydown", (event) => {
   menu.open = false;
   menu.querySelector("summary").focus();
 });
+menu.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+});
 
 // Phones and tablets can't use a Mac download, so they get a way to send themselves the page.
 const share = document.querySelector(".share");
@@ -31,6 +36,7 @@ if (matchMedia("(hover: none) and (pointer: coarse)").matches && (navigator.shar
   if (share) {
     const label = navigator.share ? "Share to your Mac" : share.textContent;
     const url = document.querySelector("link[rel=canonical]").href;
+    let reset;
     share.textContent = label;
     share.hidden = false;
     share.addEventListener("click", async () => {
@@ -42,7 +48,8 @@ if (matchMedia("(hover: none) and (pointer: coarse)").matches && (navigator.shar
         if (error.name === "AbortError") return;
         share.textContent = "Couldn’t share the link";
       }
-      setTimeout(() => (share.textContent = label), 2000);
+      clearTimeout(reset);
+      reset = setTimeout(() => (share.textContent = label), 2000);
     });
   }
 }

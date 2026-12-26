@@ -17,11 +17,13 @@ function mark() {
   }
 }
 
-// Keeps the current version in view when the list scrolls sideways.
+// Keeps the current version in view when the list scrolls: sideways on small screens, down on short ones.
 function reveal(link) {
   const list = link.closest(".versions");
   const box = list.getBoundingClientRect(), item = link.getBoundingClientRect();
   if (item.left < box.left || item.right > box.right - 40) list.scrollLeft += item.left - box.left - 4;
+  if (item.top < box.top) list.scrollTop += item.top - box.top - 4;
+  else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom + 4;
 }
 
 function queue() {
@@ -31,4 +33,6 @@ function queue() {
 
 addEventListener("scroll", queue, { passive: true });
 addEventListener("resize", queue);
+// Opening or closing a group moves the releases below it.
+new ResizeObserver(queue).observe(document.body);
 mark();
