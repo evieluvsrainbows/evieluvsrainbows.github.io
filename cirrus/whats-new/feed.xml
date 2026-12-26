@@ -4,8 +4,15 @@
   <id>https://evieluvsrainbows.github.io/cirrus/whats-new/</id>
   <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/"/>
   <link rel="self" href="https://evieluvsrainbows.github.io/cirrus/whats-new/feed.xml"/>
-  <updated>2026-12-25T19:00:16Z</updated>
+  <updated>2026-12-26T21:59:10Z</updated>
   <author><name>Evelyn Rose</name></author>
+  <entry>
+    <title>Cirrus 2027.1 Alpha 4</title>
+    <id>https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-4</id>
+    <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-4"/>
+    <updated>2026-12-26T21:59:10Z</updated>
+    <content type="html">&lt;p&gt;This alpha of Cirrus, a native Bluesky client for the Mac, adds notifications. You can also do far more with posts and profiles from the menu bar and keyboard, and report posts and accounts. It still isn’t finished, so keep another Bluesky app around.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Cirrus 2027.1 Alpha 3</title>
     <id>https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-3</id>

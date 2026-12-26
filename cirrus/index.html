@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="The Cirrus app icon beside the words: A Bluesky app made for the Mac.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cirrus", "operatingSystem": "macOS 15 or later", "applicationCategory": "SocialNetworkingApplication", "softwareVersion": "2027.1 Alpha 3", "url": "https://evieluvsrainbows.github.io/cirrus/", "downloadUrl": "https://github.com/evieluvsrainbows/Cirrus/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cirrus", "operatingSystem": "macOS 15 or later", "applicationCategory": "SocialNetworkingApplication", "softwareVersion": "2027.1 Alpha 4", "url": "https://evieluvsrainbows.github.io/cirrus/", "downloadUrl": "https://github.com/evieluvsrainbows/Cirrus/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
   </script>
   <link rel="alternate" type="application/atom+xml" title="Cirrus releases" href="whats-new/feed.xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -65,8 +65,8 @@
           <button class="button share" type="button" hidden>Copy link for your Mac</button>
           <a class="button quiet" href="#features">See what it does</a>
         </div>
-        <p class="meta">Version 2027.1 Alpha 3 · Apple silicon · macOS 15 Sequoia or later · <a href="whats-new/">What’s new</a></p>
-        <p class="early"><strong>Early alpha.</strong> No notifications, search or photo posting yet. <a href="#missing">See what’s missing</a></p>
+        <p class="meta">Version 2027.1 Alpha 4 · Apple silicon · macOS 15 Sequoia or later · <a href="whats-new/">What’s new</a></p>
+        <p class="early"><strong>Early alpha.</strong> No search or photo posting yet. <a href="#missing">See what’s missing</a></p>
       </div>
       <picture>
         <source media="(max-width: 40rem) and (prefers-color-scheme: dark)" srcset="assets/home-phone-dark.webp" width="1424" height="1624">
@@ -88,18 +88,22 @@
           <div class="stage compose"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compose-dark.webp"><img src="assets/compose-light.webp" width="1504" height="1464" loading="lazy" decoding="async" alt="The Cirrus composer open over the Home feed, with a half-written post, a character counter, and Cancel and Post buttons"></picture></div>
         </article>
         <article class="feature reveal">
-          <div class="words"><h3>Menus where you expect them</h3><p>Right-click a post to reply, repost, like or save it, copy its text, or mute the thread. The menu bar has a Post menu too, with shortcuts for the things you do most.</p></div>
-          <div class="stage menu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/menu-dark.webp"><img src="assets/menu-light.webp" width="1504" height="1464" loading="lazy" decoding="async" alt="A post’s menu open in Cirrus, with Open Thread, Quote Post, Copy Text, Copy Link to Post, Open on Bluesky, Mute Thread, View Profile, Unfollow, Mute and Block"></picture></div>
+          <div class="words"><h3>See what you missed</h3><p>Replies, mentions and quotes show up as posts you can answer right there. Likes, reposts and new followers are gathered into rows, so a popular post doesn’t bury the rest, and the sidebar counts what’s new.</p></div>
+          <div class="stage notifications"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/notifications-dark.webp"><img src="assets/notifications-light.webp" width="1504" height="1464" loading="lazy" decoding="async" alt="The Notifications page in Cirrus: likes gathered into one row and a reply under New, then a new follower with a Follow button and reposts under Earlier"></picture></div>
         </article>
         <article class="feature reveal">
-          <div class="words"><h3>Make it yours</h3><p>Pick light or dark, hide like, repost and reply counts, shorten <em>@name.bsky.social</em> to <em>@name</em>, or show exact dates. GIFs can autoplay, stay still or pause while you’re in another app, and you can leave replies, reposts or quotes out of your feed.</p></div>
-          <div class="stage settings"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/settings-dark.webp"><img src="assets/settings-light.webp" width="1184" height="1348" loading="lazy" decoding="async" alt="Cirrus Settings on the General pane, with options for theme, engagement counts, handles, timestamps and GIFs"></picture></div>
+          <div class="words"><h3>Menus where you expect them</h3><p>Right-click a post to reply, repost, like or save it, copy its text, or mute the thread. The Post menu in the menu bar does all of that too, and the Profile menu looks after the account on screen.</p></div>
+          <div class="stage post-menu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/menu-dark.webp"><img src="assets/menu-light.webp" width="1504" height="1464" loading="lazy" decoding="async" alt="A post’s menu open in Cirrus, with Open Thread, Reply, Quote Post, Repost, Like, Save, Copy Text, Copy Link to Post, Open on Bluesky, Mute Thread, View Profile, Unfollow, Mute, Block, Report Account and Report Post"></picture></div>
+        </article>
+        <article class="feature reveal">
+          <div class="words"><h3>Make it yours</h3><p>Pick light or dark, hide like, repost and reply counts, shorten <em>@name.bsky.social</em> to <em>@name</em>, or show exact dates. Cirrus asks before you unfollow someone, and can ask before you like or repost. GIFs can autoplay, stay still or pause while you’re in another app, and you can leave replies, reposts or quotes out of your feed.</p></div>
+          <div class="stage settings"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/settings-dark.webp"><img src="assets/settings-light.webp" width="1184" height="1192" loading="lazy" decoding="async" alt="Cirrus Settings on the Posts tab, with options for engagement counts, handles, timestamps and GIFs"></picture></div>
         </article>
       </div>
       <div class="grid">
         <article class="card reveal"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"/></svg><h3>Join in</h3><p>Like, repost, save and share, and find saved posts again under Saved in the sidebar. Follow people, and mute a thread when it gets to be too much.</p></article>
-        <article class="card reveal"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1.200-4 4-6 7.500-6s6.300 2 7.500 6"/></svg><h3>Look around</h3><p>Go back and forward between profiles like in a browser. Edit your own, including links, picture and banner.</p></article>
-        <article class="card reveal"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.700-8 9-4.800-1.300-8-4.500-8-9V6z"/></svg><h3>Stay comfortable</h3><p>Cirrus follows your Bluesky moderation settings and labelers, and you can mute or block people. It checks with you before a block, because blocks are public.</p></article>
+        <article class="card reveal"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1.200-4 4-6 7.500-6s6.300 2 7.500 6"/></svg><h3>Look around</h3><p>Go back and forward between profiles like in a browser, and drag photos and GIFs out to keep them. Edit your own, including links, picture and banner.</p></article>
+        <article class="card reveal"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.700-8 9-4.800-1.300-8-4.500-8-9V6z"/></svg><h3>Stay comfortable</h3><p>Cirrus follows your Bluesky moderation settings and labelers, and you can mute or block people, or report an account or post. It checks with you before a block, because blocks are public.</p></article>
       </div>
     </section>
 
@@ -120,7 +124,7 @@
             <div><h3>Getting around</h3><dl><div><dt>Home, Notifications, Search, Saved, Profile</dt><dd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Back</dt><dd><kbd>⌘</kbd><kbd>[</kbd></dd></div><div><dt>Forward</dt><dd><kbd>⌘</kbd><kbd>]</kbd></dd></div><div><dt>Profile tabs</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Previous tab</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>[</kbd></dd></div><div><dt>Next tab</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>]</kbd></dd></div><div><dt>Refresh</dt><dd><kbd>⌘</kbd><kbd>R</kbd></dd></div></dl></div>
             <div><h3>Window</h3><dl><div><dt>Show the main window</dt><dd><kbd>⌘</kbd><kbd>0</kbd></dd></div><div><dt>Settings</dt><dd><kbd>⌘</kbd><kbd>,</kbd></dd></div><div><dt>Show or hide sidebar</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>S</kbd></dd></div><div><dt>Show or hide toolbar</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>T</kbd></dd></div><div><dt>Full screen</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>F</kbd></dd></div></dl></div>
           </div>
-          <div><h3>Posts</h3><dl><div><dt>New post</dt><dd><kbd>⌘</kbd><kbd>N</kbd></dd></div><div><dt>Send your post</dt><dd><kbd>⌘</kbd><kbd>↩</kbd></dd></div><div><dt>Select a post</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div><div><dt>Open its thread</dt><dd><kbd>↩</kbd></dd></div><div><dt>Deselect</dt><dd><kbd>Esc</kbd></dd></div><div><dt>Reply</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Repost</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Like</dt><dd><kbd>⌘</kbd><kbd>L</kbd></dd></div><div><dt>Save</dt><dd><kbd>⌘</kbd><kbd>D</kbd></dd></div></dl></div>
+          <div><h3>Posts</h3><dl><div><dt>New post</dt><dd><kbd>⌘</kbd><kbd>N</kbd></dd></div><div><dt>Send your post</dt><dd><kbd>⌘</kbd><kbd>↩</kbd></dd></div><div><dt>Select a post</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div><div><dt>Open its thread</dt><dd><kbd>↩</kbd></dd></div><div><dt>Deselect</dt><dd><kbd>Esc</kbd></dd></div><div><dt>Reply</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Repost</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Like</dt><dd><kbd>⌘</kbd><kbd>L</kbd></dd></div><div><dt>Save</dt><dd><kbd>⌘</kbd><kbd>D</kbd></dd></div><div><dt>Copy its text</dt><dd><kbd>⌘</kbd><kbd>C</kbd></dd></div><div><dt>Copy its link</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>C</kbd></dd></div></dl></div>
         </div>
         </details>
       </div>
@@ -148,18 +152,18 @@
     <section class="block wrap" id="missing" aria-labelledby="missing-h">
       <div class="head"><h2 id="missing-h">What’s missing, honestly.</h2><p>Cirrus is still early, so you’ll want to keep another Bluesky app around for now. These are the gaps you’re most likely to notice.</p></div>
       <ul class="gaps card reveal">
-        <li><strong>Notifications <span class="tag">Planned</span></strong><span>There’s only a placeholder for now, and no per-account post alerts.</span></li>
-        <li><strong>Search <span class="tag">Planned</span></strong><span>Also a placeholder, including its filters.</span></li>
+        <li><strong>Search <span class="tag">Planned</span></strong><span>There’s only a placeholder for now.</span></li>
         <li><strong>Photos, videos and GIFs in your posts</strong><span>There’s no way to attach them, so posts are text only.</span></li>
         <li><strong>Direct messages</strong><span>No chats or group chats, and no sending a post to one.</span></li>
         <li><strong>Discover, custom feeds and lists</strong><span>Home is your Following feed only, without trending topics.</span></li>
+        <li><strong>Notifications outside the app</strong><span>Cirrus has a Notifications page, but doesn’t send macOS notifications. You can’t filter the page or subscribe to someone’s posts from Cirrus either.</span></li>
       </ul>
       <h3 class="sub">Everything else</h3>
       <div class="faq">
         <details><summary>Finding people and posts</summary><ul><li>Starter packs and follow suggestions</li><li>Follower and following lists</li><li>Seeing who liked, reposted or quoted a post</li><li>Hashtags, cashtags and links to other posts open on Bluesky, not in Cirrus</li></ul></details>
         <details><summary>Posting</summary><ul><li>Link preview cards</li><li>Writing a whole thread in one go</li><li>Editing or pinning a post</li><li>Saving several drafts (only the interrupted one is kept)</li><li>Suggestions while you type an @mention</li><li>Choosing who can reply or quote, and adding content warnings</li></ul></details>
-        <details><summary>Reading and sharing</summary><ul><li>Playing videos (photos and videos open on Bluesky when clicked)</li><li>Translating posts, or saving a post as an image</li><li>Verification checkmarks, live badges and pinned posts on profiles</li><li>QR codes for sharing a profile</li></ul></details>
-        <details><summary>Safety and privacy</summary><ul><li>Reporting posts or accounts (use another Bluesky app for that)</li><li>The moderation inbox</li><li>Muted words, muting only reposts, and hiding individual posts or replies</li><li>Changing content filters or subscribing to labelers. Cirrus follows choices made elsewhere.</li><li>Privacy settings, such as staying out of Discover</li></ul></details>
+        <details><summary>Reading and sharing</summary><ul><li>Playing videos (photos and videos open on Bluesky when clicked)</li><li>Cards for starter packs, feeds and lists attached to posts</li><li>Translating posts, or saving a post as an image</li><li>Verification checkmarks, live badges and pinned posts on profiles</li><li>QR codes for sharing a profile</li></ul></details>
+        <details><summary>Safety and privacy</summary><ul><li>The moderation inbox</li><li>Muted words, muting only reposts, and hiding individual posts or replies</li><li>Changing content filters or subscribing to labelers. Cirrus follows choices made elsewhere.</li><li>Privacy settings, such as staying out of Discover</li></ul></details>
         <details><summary>Your account</summary><ul><li>Signing in without an App Password (OAuth), which is planned</li><li>Creating an account</li><li>Changing your handle, email, password or two-factor settings</li><li>Managing App Passwords</li><li>Using more than one account at a time</li></ul></details>
       </div>
     </section>

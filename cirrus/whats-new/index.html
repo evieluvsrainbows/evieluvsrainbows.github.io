@@ -59,6 +59,7 @@
     </header>
     <nav class="versions" aria-label="Versions">
       <ul>
+<li><a href="#2027-1-alpha-4">2027.1 Alpha 4<small>Dec 26, 2026</small></a></li>
 <li><a href="#2027-1-alpha-3">2027.1 Alpha 3<small>Dec 25, 2026</small></a></li>
 <li><a href="#2027-1-alpha-2-1">2027.1 Alpha 2.1<small>Dec 24, 2026</small></a></li>
 <li><a href="#2027-1-alpha-2">2027.1 Alpha 2<small>Dec 24, 2026</small></a></li>
@@ -69,9 +70,128 @@
       </ul>
     </nav>
     <main id="main">
+<article class="release" id="2027-1-alpha-4" aria-labelledby="2027-1-alpha-4-h">
+<header>
+<h2 id="2027-1-alpha-4-h"><a href="#2027-1-alpha-4">2027.1 Alpha 4</a><span class="badge">Latest</span></h2>
+<p class="meta"><time datetime="2026-12-26">December 26, 2026</time> · Build 817</p>
+</header>
+<div class="summary">
+<p>This alpha of Cirrus, a native Bluesky client for the Mac, adds notifications. You can also do far more with posts and profiles from the menu bar and keyboard, and report posts and accounts. It still isn’t finished, so keep another Bluesky app around.</p>
+</div>
+<ul class="highlights" aria-label="Highlights"><li>Notifications have their own page, and the sidebar counts what’s new.</li><li>You can report posts and accounts.</li><li>The menu bar can do far more with posts and profiles.</li><li>You can drag photos and GIFs out of Cirrus, or save them.</li></ul>
+<details class="group new" open>
+<summary><h3>New features</h3><span class="count">19 items</span></summary>
+<div class="notes">
+<h4>Notifications</h4>
+<ul><li>Notifications now has its own page, with what’s new under “New” and the rest under “Earlier”.</li><li>Replies, mentions and quotes show as posts you can answer, like and repost right there. So do new posts from accounts you’ve subscribed to in another Bluesky app.</li><li>Likes, reposts and new followers are gathered into one row each, including likes and reposts of your reposts. A like from someone who also replied is noted on their reply.</li><li>Click a like or repost to open the post, or a row of several followers to list them and follow them back. A single new follower has a Follow button on the row.</li><li>Cirrus also tells you when someone follows you back, joins through one of your starter packs, or verifies you or removes their verification. A follow that came from a starter pack names it.</li><li>The sidebar counts what’s new. Opening the page marks it as seen in your other Bluesky apps too.</li><li>Cirrus doesn’t send macOS notifications.</li></ul>
+<h4>Follows</h4>
+<ul><li>On the profile of someone who follows you, “Follows you” can now be clicked. It shows when they followed you and, if you follow each other, when you followed them.</li></ul>
+<h4>Reporting</h4>
+<ul><li>You can now report a post or an account. Choose “Report Post…” or “Report Account…” from a post’s menus, or “Report Account…” from the Profile menu or a profile’s ••• button.</li><li>Reports go to Bluesky’s moderation service, or to a labeler you subscribe to that takes that kind of report. That service can see that the report came from you.</li><li>Reporting hides nothing by itself, so after you send one, Cirrus offers to mute or block the account.</li><li>For a copyright or other legal request, the report sheet links to Bluesky’s support page.</li></ul>
+<h4>Posts</h4>
+<ul><li>The Post menu in the menu bar can now do what the menu you get by right-clicking a post does, including copying its text or link, opening it on Bluesky, following, muting or blocking its author, and deleting a post of yours.</li><li>With a post selected, Command-C now copies its text, and Shift-Command-C copies its link.</li></ul>
+<h4>Menus</h4>
+<ul><li>A new Profile menu has Edit Profile, and can follow, mute or block the account on screen, open it on Bluesky, and copy its handle, display name or link. Its Avatar and Banner submenus copy, save or open those pictures, which before took a right-click.</li><li>Share, in the File menu, shares the link to the selected post, or to the profile on screen.</li><li>The Edit menu now has Substitutions, Transformations and Speech.</li></ul>
+<h4>Settings</h4>
+<ul><li>Cirrus now asks before you unfollow someone. To stop that, turn off Confirm Before Unfollowing in Settings &gt; General.</li><li>It can also ask before you like or repost, with Confirm Before Liking and Confirm Before Reposting. Both are off unless you turn them on. Taking back a like or repost never asks.</li></ul>
+</div>
+</details>
+<details class="group better">
+<summary><h3>Improvements</h3><span class="count">41 items</span></summary>
+<div class="notes">
+<h4>Posts</h4>
+<ul><li>The menus for a post now leave out what you can’t do with it, instead of dimming it. A post that can’t be quoted, for example, has no Quote Post item.</li><li>In the Post menu, what you can do about an author is now listed under their handle. With no post selected, the menu says “No Post Selected”.</li><li>Items in the Post menu now say what they’ll do, such as Unlike or Undo Repost, instead of showing a checkmark.</li><li>The right-click menu now lists Reply, Repost, Like and Save by name, instead of as a row of icons.</li><li>Open Thread now has its own group in a post’s menus, and Open Link is with the items for copying and opening the post.</li></ul>
+<h4>Photos and videos</h4>
+<ul><li>You can now drag a photo or GIF out of Cirrus, or right-click it and choose Save Image or Save GIF. Photos are saved as JPEGs, at full size.</li><li>Copy Description, in the same menu, copies the description its author wrote.</li><li>When you open a post with a single photo, a sharper version now loads once the first one is showing.</li><li>An image that couldn’t be loaded now says so, with an icon of its own. Cirrus tries again a few times by itself, and whenever you click it.</li><li>Avatars and the pictures on link cards that couldn’t be loaded are now tried again by themselves too, instead of staying blank until you scroll away and back.</li><li>More of the photos you’ve scrolled past stay ready, so they’re there at once when you scroll back.</li><li>With keyboard navigation turned on in System Settings, Tab now reaches photos, videos and GIFs. Press Return or Space to open one, or to play or pause a GIF.</li><li>VoiceOver now says what pressing a photo or video does.</li><li>Videos that were posted as GIFs are now marked “GIF”. They still open on Bluesky to play.</li></ul>
+<h4>GIFs</h4>
+<ul><li>GIFs from Tenor and Klipy now load through Bluesky’s servers, as in Bluesky’s own apps, so those services don’t see your IP address. Some links to them, and GIFs from Giphy, still load directly.</li><li>Clicking a GIF while it loads now stops it. The right-click menu has Stop Loading GIF for this too.</li><li>VoiceOver now says whether a GIF is playing, paused or loading.</li></ul>
+<h4>Profiles</h4>
+<ul><li>A profile’s ••• menu now lists Open on Bluesky first, and can also copy the display name.</li><li>The menus you get by right-clicking a profile’s name, handle, avatar or banner now use the same order as the menu bar.</li><li>Avatars and banners are now saved as JPEGs, as Bluesky has them, instead of as much larger PNGs.</li><li>Avatars now have a thin edge, so a white one no longer blends into a light background.</li></ul>
+<h4>Composer</h4>
+<ul><li>Text past the length limit is now highlighted, so you can see what to cut.</li><li>The character counter now counts a space as soon as you type it, instead of waiting for the next letter.</li><li>When you reply to a post with something attached, the composer now says what, such as “2 images” or “Video”.</li><li>VoiceOver now tells you when you go over the length limit.</li></ul>
+<h4>Edit Profile</h4>
+<ul><li>When your profile has changed on another device, Reload Latest now keeps what you’ve edited and updates the rest. Links changed in both places are combined.</li><li>A space at the start or end of your name, pronouns or description no longer makes it too long to save.</li><li>When emoji make a field too long before it reaches the character limit, the counter now says so.</li><li>VoiceOver now reads each counter as a count of characters, and tells you when a field becomes too long.</li></ul>
+<h4>Settings</h4>
+<ul><li>The settings for how posts look, such as engagement counts, handles, timestamps and GIFs, have moved from General to a new Posts tab.</li></ul>
+<h4>Windows and navigation</h4>
+<ul><li>Command-1 to Command-5 now work while the main window is closed or behind another window, and bring it to the front.</li></ul>
+<h4>Errors</h4>
+<ul><li>When Bluesky says you’ve made too many requests, Cirrus now tells you when to try again, if Bluesky says.</li><li>The button for trying again after an error now says “Try Again” everywhere, instead of “Retry” in some places.</li></ul>
+<h4>Accessibility</h4>
+<ul><li>With Increase Contrast turned on in System Settings, the rows that open web pages now stand out more under the pointer, and the unused part of the character counter’s ring is easier to see.</li></ul>
+<h4>Performance</h4>
+<ul><li>Opening a thread now takes less work, as Cirrus reuses parts of threads you’ve closed instead of building each one from scratch.</li><li>Liking or reposting now takes far less work when you’ve scrolled through a lot of posts.</li><li>Scrolling takes less work too, especially when posts have different numbers of pictures.</li><li>GIFs use a little less processing power while they play, and far less when the same long GIF is on screen twice.</li><li>The recent media on a profile now takes far less memory.</li><li>Cirrus now loads less when it opens. The posts on your own profile load the first time you go there, so they can take a moment to appear.</li></ul>
+<h4>About window</h4>
+<ul><li>The version button now shows a pointing hand, and Command-C copies the version while it has focus.</li></ul>
+</div>
+</details>
+<details class="group fixed">
+<summary><h3>Bug fixes</h3><span class="count">45 items</span></summary>
+<div class="notes">
+<h4>Profiles</h4>
+<ul><li>Refreshing a profile while its posts are still loading now loads them again afterwards, so a new post is no longer left out.</li><li>A profile whose avatar or banner has a broken address now loads, without that picture.</li><li>After you choose “Show more” under a profile’s links, the page now grows to match, so you can scroll to the end of it.</li><li>Copying or saving a banner now gives you the full-size picture, instead of a smaller one.</li><li>If an avatar or banner can’t be loaded when you copy or save it, Cirrus now says so instead of doing nothing.</li><li>The Following button no longer keeps saying “Unfollow” when you come back to a page you left with the pointer over it.</li><li>Holding down Back or Forward now also shows the avatars of people whose profile you opened from a link or mention.</li><li>For an account whose handle is no longer valid, sharing, copying or opening its profile link now gives a link that works.</li></ul>
+<h4>Photos and videos</h4>
+<ul><li>Copy Image now copies the full-size photo, and Copy Image Link its address, instead of a smaller version’s.</li><li>Copying an image from a menu no longer risks copying one from another post, if your feed reloaded while the menu was open.</li><li>An image or GIF that takes a while to copy no longer replaces something you copied in the meantime.</li><li>The right-click menu of a video now says that it copies the thumbnail, not the video.</li><li>The gaps between pictures stay sharp when you move the window to another display.</li><li>A photo that’s showing no longer risks disappearing after you resize the window while offline.</li><li>Small pictures on link cards and in posts no longer have jagged corners.</li></ul>
+<h4>GIFs</h4>
+<ul><li>A paused GIF no longer disappears when its post is updated, if its preview couldn’t be loaded.</li><li>The corners of a GIF no longer shift slightly when it starts playing.</li><li>The description someone wrote for a GIF now shows, and is read by VoiceOver, instead of the GIF’s title.</li><li>A GIF that couldn’t be loaded can now be played by clicking it, or by scrolling away and back. Before, clicking it opened the post.</li><li>GIFs that don’t say how often to play now loop, instead of stopping after the first time.</li><li>Play GIF is now dimmed in the right-click menu when a GIF has only one frame.</li></ul>
+<h4>Composer</h4>
+<ul><li>A quote you hadn’t posted yet now shows the quoted post’s images, video or link again after you reopen Cirrus.</li><li>A reply or quote restored when Cirrus opens now applies your moderation settings once they’ve loaded.</li><li>Using Paste and Match Style with a picture or file now tells you that it can’t be added, as Paste does. The same goes for your description in Edit Profile.</li></ul>
+<h4>Edit Profile</h4>
+<ul><li>Saving no longer risks replacing your profile or one of its links when Cirrus couldn’t see that it was there.</li><li>Hiding Cirrus or minimising its window while editing your profile no longer discards your link changes.</li><li>If your latest profile couldn’t be loaded, saving no longer puts older text back into fields you didn’t change.</li><li>Choosing a picture no longer hides the message that your profile changed elsewhere, along with its Reload Latest button.</li><li>Remove Avatar and Remove Banner are no longer left dimmed in the right-click menu after you choose a picture.</li><li>VoiceOver can now press the buttons for choosing and removing your avatar and banner.</li></ul>
+<h4>Links and mentions</h4>
+<ul><li>A handle that runs straight on into more text, such as <code>@alice.bsky.social_x</code>, is no longer taken for a mention.</li><li>Asterisks around a web address, and extra closing braces after it, are no longer part of the link.</li></ul>
+<h4>Security</h4>
+<ul><li>A very large GIF or picture, one over 4096 × 4096 pixels, is no longer loaded, as even a small file of that size could use gigabytes of memory.</li><li>Pictures in formats Cirrus doesn’t need, such as SVG, are no longer opened. A profile link with such an icon shows a globe instead.</li><li>If a hosting provider tries to redirect your sign-in to another server, Cirrus no longer follows it, so your password isn’t sent there.</li></ul>
+<h4>Moderation</h4>
+<ul><li>One labeler that can’t be read no longer stops the labels of your other labelers from being applied.</li></ul>
+<h4>Signing in</h4>
+<ul><li>Pointing at the link for creating an app password now shows the address it opens.</li></ul>
+<h4>Settings</h4>
+<ul><li>The Settings window no longer reopens with something still highlighted from last time.</li></ul>
+<h4>Windows and navigation</h4>
+<ul><li>The scroll bar on your timeline, profiles and other pages of posts now starts right below the toolbar, instead of partway down the window.</li></ul>
+<h4>Accessibility</h4>
+<ul><li>With Reduce Motion turned on in System Settings, a spinner no longer flashes when something loads quickly.</li></ul>
+<h4>About window and links</h4>
+<ul><li>Tab and Shift-Tab now reach the version button and links in the About window, even with keyboard navigation turned off in System Settings.</li><li>Clicking the version button while the About window is in the background now copies the version straight away.</li><li>Pressing on the version number itself no longer risks dragging the window.</li><li>Holding Return or Space on the version button now copies only once.</li><li>The About window no longer reopens with something still highlighted from last time.</li></ul>
+</div>
+</details>
+<details class="group try">
+<summary><h3>What to try</h3><span class="count">34 items</span></summary>
+<div class="notes">
+<h4>Notifications</h4>
+<ul><li>Have someone like, reply to and follow you, or wait until they do, then open Notifications. The sidebar’s count should clear.</li><li>Click a row with several followers. It should list them, each with a button to follow or unfollow.</li><li>Select nothing, then press the Down Arrow. The first notification should be selected, not a heading.</li><li>Compare the page with another Bluesky app. Nothing should be missing or show as “New activity from” someone.</li></ul>
+<h4>Follows</h4>
+<ul><li>Open the profile of someone you follow who follows you back, then click “Follows you”. It should say you’re mutuals, with a date for each follow.</li></ul>
+<h4>Posts</h4>
+<ul><li>Select a post, then press Command-C and paste somewhere. Do the same with Shift-Command-C for its link.</li><li>Select posts of yours and of other people, then open the Post menu each time. It should list only what you can do with that post.</li><li>Like a post from the Post menu, then open the menu again. It should offer Unlike.</li></ul>
+<h4>Photos and videos</h4>
+<ul><li>Drag a photo from a post to the desktop. It should be saved at full size, named after its post.</li><li>Right-click a photo, choose Copy Image, and paste it into another app.</li><li>Turn off Wi-Fi and scroll to photos you haven’t seen yet. Turn Wi-Fi back on, then click one that couldn’t be loaded.</li><li>Do the same with avatars you haven’t seen yet, but don’t click. They should appear within about a minute of Wi-Fi coming back.</li><li>Scroll past about a dozen photos, then back up. They should be there straight away.</li></ul>
+<h4>GIFs</h4>
+<ul><li>Find a post with a GIF and hover over it. The tooltip should show the description its author wrote, if there is one.</li><li>Turn off Wi-Fi, then scroll to a GIF you haven’t seen yet. Turn Wi-Fi back on and click the GIF, and it should play.</li></ul>
+<h4>Reporting</h4>
+<ul><li>Open “Report Post…” on someone’s post, move through the reasons with the arrow keys and Return, then press Escape to leave without sending. Only send a report if you mean it: it reaches real moderators.</li></ul>
+<h4>Menus</h4>
+<ul><li>Open a profile, then choose Profile &gt; Copy Handle.</li><li>Open someone else’s profile and then your own, and look at the Profile menu and the ••• button each time. Each should list only what applies to that account.</li><li>Choose Profile &gt; Banner &gt; Save Image on a profile with a banner. The saved picture should be a full-size JPEG. Do the same with Avatar.</li><li>Choose File &gt; Share with a post selected, then with none on a profile. Both should offer to share the right link.</li><li>In the composer, choose Edit &gt; Substitutions and turn a switch on or off.</li></ul>
+<h4>Composer</h4>
+<ul><li>Type or paste more than 300 characters. Everything past the limit should be highlighted.</li><li>Start quoting a post with images, quit Cirrus, then open it again. The images should still be in the quoted post.</li><li>Copy a picture in Finder, then choose Edit &gt; Paste and Match Style in the composer. Cirrus should say that it can’t be added.</li></ul>
+<h4>Edit Profile</h4>
+<ul><li>Add a link, hide Cirrus with Command-H, then show it again. The link should still be there.</li><li>Choose a new avatar, then right-click it. Remove Avatar should be available.</li></ul>
+<h4>Windows and navigation</h4>
+<ul><li>Close the main window, then press Command-5. It should open on your profile.</li></ul>
+<h4>Performance</h4>
+<ul><li>Open several threads in a row, going back between them. Each should show the right posts, pictures and buttons.</li><li>Scroll a long way down your timeline, then like a post. The heart should fill straight away, and the post should also show as liked in its thread.</li><li>Quit and reopen Cirrus, then go straight to your profile. Your posts and recent media should appear.</li></ul>
+<h4>Settings</h4>
+<ul><li>Turn on Confirm Before Liking in Settings &gt; General, then like a post. Cirrus should ask first, and Escape should leave the post as it was. Unliking a post shouldn’t ask.</li><li>Choose Unfollow on the profile of someone you follow, then Cancel. You should still be following them.</li><li>In Settings, point at “Manage Account on Bluesky”, press Escape to close the window, then open it again. The row shouldn’t be highlighted.</li></ul>
+<h4>About window</h4>
+<ul><li>Choose Cirrus &gt; About Cirrus, then press Tab a few times, and Shift-Tab to go back.</li></ul>
+</div>
+</details>
+<p class="links"><a class="button quiet small" href="https://github.com/evieluvsrainbows/Cirrus/releases/download/v2027.1-alpha.4/Cirrus-2027.1-Alpha-4-817.zip">Download (3.9 MB)</a> <a class="button quiet small" href="https://github.com/evieluvsrainbows/Cirrus/releases/tag/v2027.1-alpha.4">View on GitHub</a></p>
+</article>
 <article class="release" id="2027-1-alpha-3" aria-labelledby="2027-1-alpha-3-h">
 <header>
-<h2 id="2027-1-alpha-3-h"><a href="#2027-1-alpha-3">2027.1 Alpha 3</a><span class="badge">Latest</span></h2>
+<h2 id="2027-1-alpha-3-h"><a href="#2027-1-alpha-3">2027.1 Alpha 3</a></h2>
 <p class="meta"><time datetime="2026-12-25">December 25, 2026</time> · Build 638</p>
 </header>
 <div class="summary">

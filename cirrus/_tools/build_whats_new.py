@@ -39,6 +39,12 @@ TAG = re.compile(r"v(\d{4}\.\d+(?:\.\d+)*)(?:-(alpha|beta|rc)\.(\d+(?:\.\d+)*))?
 SKIP_SECTIONS = {"What's missing", "Updates and feedback"}
 # A few short highlights to show above a release's notes, written by hand. Releases without any just show their notes.
 HIGHLIGHTS = {
+    "v2027.1-alpha.4": [
+        "Notifications have their own page, and the sidebar counts what’s new.",
+        "You can report posts and accounts.",
+        "The menu bar can do far more with posts and profiles.",
+        "You can drag photos and GIFs out of Cirrus, or save them.",
+    ],
     "v2027.1-alpha.3": [
         "Your saved posts have their own page in the sidebar.",
         "Posts with several pictures use much less memory.",
