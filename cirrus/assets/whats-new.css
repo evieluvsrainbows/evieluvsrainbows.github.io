@@ -21,13 +21,24 @@
 .find input { width: 100%; min-height: 2.6rem; margin: 0; padding: .4rem .7rem .4rem 2.35rem; font: inherit; font-size: .95rem; color: var(--ink); background: var(--solid); border: 1px solid light-dark(#0b183080, #c4d8ff80); border-radius: 12px; appearance: none; -webkit-appearance: none; }
 .find input::placeholder { color: var(--muted); opacity: 1; }
 .find input:focus-visible { outline-offset: 1px; border-radius: 12px; }
-.filter fieldset { display: grid; grid-auto-flow: column; grid-auto-columns: auto; margin: 0; padding: 3px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+/* The kinds of change. A thumb slides between them, and can be dragged. whats-new.js places it. */
+.filter fieldset { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; display: grid; grid-auto-flow: column; grid-auto-columns: auto; margin: 0; padding: 3px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .filter fieldset label { position: relative; cursor: pointer; }
 .filter fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.filter fieldset span { display: grid; place-items: center; min-height: 1.9rem; padding-inline: .35rem; border-radius: 9px; font-size: .82rem; font-weight: 500; }
-.filter input:checked + span { background: light-dark(#ffffff, #46587d); font-weight: 600; box-shadow: 0 1px 3px #0b183033; }
-.filter fieldset input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 1px; }
-@media (forced-colors: active) { .filter input:checked + span { outline: 2px solid Highlight; } }
+.filter fieldset span { display: grid; place-items: center; min-height: 1.9rem; padding-inline: .35rem; border-radius: 9px; font-size: .82rem; font-weight: 550; color: var(--muted); transition: color .2s; }
+/* One weight throughout, since a bolder choice would change the widths as the thumb moves. */
+.filter fieldset:not(.dragging) input:checked + span, .filter .over span { color: var(--ink); }
+@media (hover: hover) { .filter fieldset:not(.dragging) label:hover span { color: var(--ink); } }
+.filter fieldset:not(.dragging) label:active input:not(:checked) + span { opacity: .55; }
+.filter fieldset.slides::before, .filter fieldset:not(.slides) input:checked + span { background: light-dark(#ffffff, #46587d); box-shadow: 0 1px 3px #0b183033; }
+.filter fieldset.slides::before { content: ""; position: absolute; inset: 3px auto 3px 0; width: var(--thumb-width); translate: var(--thumb-x) 0; border-radius: 9px; --glide: .38s cubic-bezier(.32, .72, 0, 1); transition: translate var(--glide), width var(--glide), scale .2s ease-out; }
+.filter fieldset.held::before { scale: .95; }
+/* Close behind the finger, but still quick to catch up when a drag starts away from the thumb. */
+.filter fieldset.dragging::before { --glide: .1s ease-out; }
+.filter fieldset.still::before { transition: none; }
+/* On the thumb, so that they slide with it. */
+@media (forced-colors: active) { .filter fieldset.slides::before { outline: 2px solid Highlight; } }
+.filter fieldset.slides:has(input:focus-visible)::before { outline: 3px solid var(--accent); outline-offset: 1px; }
 
 .versions { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .versions ul { list-style: none; margin: 0; padding: 3px; font-size: .92rem; }
@@ -122,7 +133,7 @@ code { font: .88em var(--mono); background: var(--line); padding: .1em .35em; bo
   .find input { min-height: 2.9rem; font-size: 1rem; }
   .filter fieldset span { min-height: 2.6rem; }
 }
-@media (prefers-reduced-motion: reduce) { .group summary::after, .group[open] summary::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .filter fieldset.slides::before, .filter fieldset span, .group summary::after, .group[open] summary::after { transition: none; } }
 @media print {
   .nav, .rail, .results, .links { display: none; }
   .changelog { display: block; }

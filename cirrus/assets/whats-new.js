@@ -106,6 +106,7 @@ function apply() {
     before = undefined;
   }
 
+  settle();
   const name = kindNames[kind][found === 1 ? 0 : 1];
   const amount = found || "No";
   summary.textContent = !active ? "" : query ? `${amount} ${name} matching “${query}”` : `${amount} ${name}`;
@@ -136,6 +137,101 @@ function paint(words) {
   }
   CSS.highlights.set("found", marks);
 }
+
+// The kinds of change are radio buttons, with a thumb that slides to the chosen one.
+const kinds = filter.querySelector("fieldset");
+const options = [...kinds.querySelectorAll("label")];
+let drag, dragEnded = -Infinity;
+
+const chosen = () => options.findIndex((option) => option.control.checked);
+const across = (event) => event.clientX - kinds.getBoundingClientRect().left;
+
+// The middle and width of each option, measured from the left of the control.
+function measure() {
+  const { left } = kinds.getBoundingClientRect();
+  return options.map((option) => {
+    const box = option.getBoundingClientRect();
+    return { center: box.left - left + box.width / 2, width: box.width };
+  });
+}
+
+function place({ center, width }) {
+  kinds.style.setProperty("--thumb-x", `${center - width / 2}px`);
+  kinds.style.setProperty("--thumb-width", `${width}px`);
+}
+
+function settle() {
+  place(measure()[chosen()]);
+}
+
+function follow(x) {
+  const { spots } = drag;
+  const center = Math.min(Math.max(x - drag.offset, spots[0].center), spots.at(-1).center);
+  // Between two options, the width is between theirs too.
+  const next = Math.max(1, spots.findIndex((spot) => spot.center >= center));
+  const from = spots[next - 1], to = spots[next];
+  const progress = (center - from.center) / (to.center - from.center);
+  place({ center, width: from.width + (to.width - from.width) * progress });
+  drag.over = progress < .5 ? next - 1 : next;
+  options.forEach((option, i) => option.classList.toggle("over", i === drag.over));
+}
+
+function drop(choose) {
+  const { moved, over } = drag;
+  drag = undefined;
+  kinds.classList.remove("held", "dragging");
+  for (const option of options) option.classList.remove("over");
+  if (!moved) return;
+  dragEnded = performance.now();
+  if (!choose || over === chosen()) return settle();
+  const { control } = options[over];
+  control.checked = true;
+  // The arrow keys carry on from here. No focus ring, as with a click.
+  if (kinds.contains(document.activeElement)) control.focus({ preventScroll: true, focusVisible: false });
+  control.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+kinds.addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  if (drag) drop(false);
+  dragEnded = -Infinity;
+  const x = across(event), spots = measure(), { center, width } = spots[chosen()];
+  const onThumb = Math.abs(x - center) <= width / 2;
+  // Dragged from the thumb, it keeps its place under the finger. From elsewhere, it comes to the finger.
+  drag = { id: event.pointerId, start: x, offset: onThumb ? x - center : 0, spots, moved: false };
+  kinds.classList.toggle("held", onThumb);
+});
+// On the window, so that letting go outside the control before a drag begins still counts.
+addEventListener("pointermove", (event) => {
+  if (event.pointerId !== drag?.id) return;
+  // The button was let go where the page couldn't see it, such as outside the window or in a menu.
+  if (!event.buttons) return drop(false);
+  const x = across(event);
+  if (!drag.moved) {
+    // Less than this is a tap, which the radio buttons handle.
+    if (Math.abs(x - drag.start) < 5) return;
+    drag.moved = true;
+    kinds.setPointerCapture(event.pointerId);
+    kinds.classList.add("held", "dragging");
+  }
+  follow(x);
+});
+addEventListener("pointerup", (event) => { if (event.pointerId === drag?.id) drop(true); });
+// Such as when the page starts to scroll instead.
+addEventListener("pointercancel", (event) => { if (event.pointerId === drag?.id) drop(false); });
+// A drag can end in a click on the option it began on. Arrow keys click too, but without a count.
+kinds.addEventListener("click", (event) => {
+  if (event.detail && performance.now() - dragEnded < 300) event.preventDefault();
+}, true);
+// The options are watched too, since their widths can change without the control's.
+const resized = new ResizeObserver(() => {
+  if (drag?.moved) return void (drag.spots = measure());
+  kinds.classList.add("still");
+  settle();
+  kinds.classList.add("slides");
+  requestAnimationFrame(() => kinds.classList.remove("still"));
+});
+for (const element of [kinds, ...options]) resized.observe(element);
 
 function clear() {
   filter.reset();
