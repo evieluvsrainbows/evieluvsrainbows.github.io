@@ -36,15 +36,18 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Navigation: clear over the sky, then frosted glass once the page scrolls. */
 .nav { position: sticky; top: 0; z-index: 10; }
-/* Two layers. The blur is always on, since fading a backdrop-filter in and out can flash. Over the plain sky it
-   doesn't show. It also reaches below the bar, masked off there, so that it takes in what's about to scroll under
-   the bar instead of jumping as each edge crosses. */
+/* Two layers. The blur grows from nothing, since even over the plain sky it flattens the gradient enough to show the
+   bar's edges. It changes in radius, not opacity, since fading a backdrop-filter in and out can flash, and is at full
+   strength before anything reaches the bar. It also reaches below the bar, masked off there, so that it takes in
+   what's about to scroll under the bar instead of jumping as each edge crosses. */
 .nav::before { content: ""; position: absolute; inset: 0 0 -4rem; z-index: -1; pointer-events: none; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); --cut: linear-gradient(#000 var(--nav), transparent var(--nav)); -webkit-mask-image: var(--cut); mask-image: var(--cut); }
 /* The tint and hairline are what fade in with the scroll. */
 .nav::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--bg) 76%, transparent); border-bottom: 1px solid var(--line); }
 @supports (animation-timeline: scroll()) {
   .nav::after { animation: frost linear both; animation-timeline: scroll(root); animation-range: 0 4rem; }
   @keyframes frost { from { opacity: 0; } }
+  .nav::before { animation: blur linear both; animation-timeline: scroll(root); animation-range: 0 2rem; }
+  @keyframes blur { from { -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
 }
 /* Equal sides keep the links in the middle of the page. */
 .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: var(--nav); }
