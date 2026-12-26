@@ -264,7 +264,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   body:has(.menu[open])::after { content: ""; position: absolute; inset: 0; z-index: 9; background: var(--scrim); pointer-events: none; }
   /* While the menu is open, taps on the page only close it (site.js). The pointer cursor is what makes iPhones report them. */
   html:has(.menu[open]) { cursor: pointer; }
-  body:has(.menu[open]) :is(main, footer, .versions, .intro) { pointer-events: none; user-select: none; -webkit-user-select: none; }
+  body:has(.menu[open]) :is(main, footer, .rail, .intro) { pointer-events: none; user-select: none; -webkit-user-select: none; }
   .nav .wrap { grid-template-columns: auto 1fr; }
   .nav .wrap > ul { display: none; }
   .nav-end { grid-column: 2; }

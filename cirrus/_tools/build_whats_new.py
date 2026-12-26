@@ -38,11 +38,12 @@ OUT = ROOT / "whats-new"
 TAG = re.compile(r"v(\d{4}\.\d+(?:\.\d+)*)(?:-(alpha|beta|rc)\.(\d+(?:\.\d+)*))?")
 SKIP_SECTIONS = {"What's missing", "Updates and feedback"}
 # A few short highlights to show above a release's notes, written by hand. Releases without any just show their notes.
+# (text, name) also shows that screenshot, which has to be on the main page: its picture and description come from there.
 HIGHLIGHTS = {
     "v2027.1-alpha.4": [
-        "Notifications have their own page, and the sidebar counts what’s new.",
+        ("Notifications have their own page, and the sidebar counts what’s new.", "notifications"),
+        ("The menu bar can do far more with posts and profiles.", "menu"),
         "You can report posts and accounts.",
-        "The menu bar can do far more with posts and profiles.",
         "You can drag photos and GIFs out of Cirrus, or save them.",
     ],
     "v2027.1-alpha.3": [
@@ -53,6 +54,13 @@ HIGHLIGHTS = {
     ],
 }
 KINDS = {"New features": "new", "Improvements": "better", "Bug fixes": "fixed"}
+FILTERS = {"all": "All", "new": "New", "better": "Improved", "fixed": "Fixed"}
+ICONS = {
+    "new": '<path d="M12 5v14M5 12h14"/>',
+    "better": '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    "fixed": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "try": '<path d="M8 5.5v13l10.5-6.5z"/>',
+}
 
 
 def slug(text):
@@ -152,17 +160,23 @@ def parse(release):
     return notes
 
 
-def render(items, heading):
-    """Render blocks; every heading inside a group becomes an <hN> at `heading`."""
-    out = []
+def render(items):
+    """Render paragraphs and lists."""
+    return "\n".join(f"<p>{inline(b[1])}</p>" if b[0] == "p"
+                     else "<ul>" + "".join(f"<li>{inline(i)}</li>" for i in b[1]) + "</ul>" for b in items)
+
+
+def topics(items):
+    """Render a group's changes, with each heading beside what comes under it."""
+    found = []
     for block in items:
         if block[0] == "h":
-            out.append(f"<h{heading}>{inline(block[2])}</h{heading}>")
-        elif block[0] == "p":
-            out.append(f"<p>{inline(block[1])}</p>")
+            found.append((f"<h4>{inline(block[2])}</h4>", []))
         else:
-            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in block[1]) + "</ul>")
-    return "\n".join(out)
+            if not found:
+                found.append(("", []))
+            found[-1][1].append(block)
+    return "\n".join(f'<div class="topic">{heading}<div class="changes">\n{render(under)}\n</div></div>' for heading, under in found)
 
 
 def count(items):
@@ -172,9 +186,22 @@ def count(items):
 def disclosure(title, kind, items, is_open):
     n = count(items)
     total = f'<span class="count">{n} {"item" if n == 1 else "items"}</span>' if n else ""
-    return (f'<details class="group {kind}"{" open" if is_open else ""}>\n'
-            f'<summary><h3>{inline(title)}</h3>{total}</summary>\n'
-            f'<div class="notes">\n{render(items, 4)}\n</div>\n</details>')
+    return (f'<details class="group {kind}" data-kind="{kind}"{" open" if is_open else ""}>\n'
+            f'<summary><svg class="kind" viewBox="0 0 24 24" aria-hidden="true">{ICONS[kind]}</svg><h3>{inline(title)}</h3> {total}</summary>\n'
+            f'<div class="notes">\n{topics(items)}\n</div>\n</details>')
+
+
+def screenshot(name):
+    """A screenshot from the main page, so its description is written in one place."""
+    found = re.search(rf'<picture>(?:(?!</picture>).)*src="assets/{name}-light\.webp".*?</picture>', HOME.read_text(encoding="utf-8"), re.S)
+    if not found:
+        sys.exit(f"{HOME.name}: no {name} screenshot to copy")
+    return f'<div class="stage">{found[0].replace("assets/", "../assets/")}</div>'
+
+
+def highlight(item):
+    text, picture = (item, "") if isinstance(item, str) else (item[0], screenshot(item[1]))
+    return f'<li>{picture}<p>{inline(text)}</p></li>'
 
 
 def article(release, latest):
@@ -184,36 +211,44 @@ def article(release, latest):
     meta = [f'<time datetime="{date}">{date:%B} {date.day}, {date.year}</time>']
     if notes["build"]:
         meta.append(f'Build {notes["build"]}')
-    links = [f'<a class="button quiet small" href="{html.escape(release["html_url"])}">View on GitHub</a>']
+    links = [f'<a class="button quiet small" href="{html.escape(release["html_url"])}" aria-describedby="{ident}-h">View on GitHub</a>']
     for asset in release["assets"]:
         if asset["name"].endswith(".zip"):
             size = asset["size"] / 1_000_000
-            links.insert(0, f'<a class="button quiet small" href="{html.escape(asset["browser_download_url"])}">Download ({size:.1f} MB)</a>')
+            look = "button small download" if latest else "button quiet small download"
+            links.insert(0, f'<a class="{look}" href="{html.escape(asset["browser_download_url"])}" aria-describedby="{ident}-h">Download ({size:.1f} MB)</a>')
 
-    parts = [f'<article class="release" id="{ident}" aria-labelledby="{ident}-h">',
+    parts = [f'<article class="release{" latest" if latest else ""}" id="{ident}" aria-labelledby="{ident}-h">',
              '<header>',
-             f'<h2 id="{ident}-h"><a href="#{ident}">{html.escape(release["name"].removeprefix("Cirrus "))}</a>'
-             + ('<span class="badge">Latest</span>' if latest else "") + '</h2>',
+             '<div>',
+             f'<h2><a id="{ident}-h" href="#{ident}">{html.escape(release["name"].removeprefix("Cirrus "))}</a>'
+             + (' <span class="badge">Latest</span>' if latest else "") + '</h2>',
              f'<p class="meta">{" · ".join(meta)}</p>',
+             '</div>',
+             f'<p class="links">{" ".join(links)}</p>',
              '</header>',
-             f'<div class="summary">\n{render(notes["summary"], 3)}\n</div>']
+             f'<div class="summary">\n{render(notes["summary"])}\n</div>']
     if tag in HIGHLIGHTS:
-        items = "".join(f"<li>{inline(i)}</li>" for i in HIGHLIGHTS[tag])
-        parts.append(f'<ul class="highlights" aria-label="Highlights">{items}</ul>')
-    only_fixes = len(notes["changes"]) == 1
+        parts.append(f'<ul class="highlights" role="list" aria-label="Highlights">{"".join(map(highlight, HIGHLIGHTS[tag]))}</ul>')
+    # Only the newest release starts with its new features showing, so that the older ones are quick to scan.
+    # A release with a single group of changes, such as a hotfix, shows it.
+    only_group = len(notes["changes"]) == 1
+    groups = []
     for title, items in notes["changes"]:
         kind = KINDS.get(title) or sys.exit(f"{tag}: unknown group {title!r}")
-        parts.append(disclosure(title, kind, items, only_fixes or kind == "new"))
+        groups.append(disclosure(title, kind, items, only_group or (latest and kind == "new")))
     if notes["try"]:
-        parts.append(disclosure("What to try", "try", notes["try"], not notes["changes"]))
-    parts += [f'<p class="links">{" ".join(links)}</p>', '</article>']
+        groups.append(disclosure("What to try", "try", notes["try"], not notes["changes"]))
+    if groups:
+        parts += ['<div class="groups">', *groups, '</div>']
+    parts.append('</article>')
     return "\n".join(parts)
 
 
 def toc_item(release):
     date = datetime.date.fromisoformat(release["published_at"][:10])
     name = html.escape(release["name"].removeprefix("Cirrus "))
-    return f'<li><a href="#{anchor(release["tag_name"])}">{name}<small>{date:%b} {date.day}, {date.year}</small></a></li>'
+    return f'<li><a href="#{anchor(release["tag_name"])}">{name} <small><time datetime="{date}">{date:%b} {date.day}</time></small></a></li>'
 
 
 def home_page(releases):
@@ -236,6 +271,7 @@ def sky():
 def page(releases):
     toc = "\n".join(toc_item(r) for r in releases)
     body = "\n".join(article(r, i == 0) for i, r in enumerate(releases))
+    filters = "\n".join(f'<label><input type="radio" name="kind" value="{k}"{" checked" if k == "all" else ""}><span>{v}</span></label>' for k, v in FILTERS.items())
     title = "What’s New in Cirrus"
     description = "Release notes for Cirrus, the native Bluesky client for Mac: what’s new, improved and fixed in every version."
     return f'''<!DOCTYPE html>
@@ -299,12 +335,31 @@ def page(releases):
       <p class="lede">Every Cirrus release, newest first.</p>
       <p class="meta">Cirrus needs a Mac with Apple silicon and macOS 15 or later. Builds aren’t notarized yet, so see <a href="../#install">how to install</a>, and <a href="../#missing">what’s still missing</a>. Follow along with the <a href="feed.xml">Atom feed</a>.</p>
     </header>
-    <nav class="versions" aria-label="Versions">
-      <ul>
+    <div class="rail">
+      <search>
+        <form class="filter" autocomplete="off">
+          <label class="find">
+            <span class="unseen">Search the release notes</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+            <input type="search" name="find" placeholder="Search changes" enterkeyhint="search" spellcheck="false">
+          </label>
+          <fieldset>
+            <legend class="unseen">Kind of change</legend>
+{filters}
+          </fieldset>
+        </form>
+      </search>
+      <nav class="versions" aria-label="Versions">
+        <ul>
 {toc}
-      </ul>
-    </nav>
+        </ul>
+      </nav>
+    </div>
     <main id="main">
+      <div class="results">
+        <p role="status"></p>
+        <button class="button quiet small" type="button" hidden>Show everything</button>
+      </div>
 {body}
     </main>
   </div>
@@ -324,7 +379,7 @@ def feed(releases):
     entries = []
     for r in releases:
         url = f'{SITE}whats-new/#{anchor(r["tag_name"])}'
-        summary = render(parse(r)["summary"], 3).replace('href="#', f'href="{SITE}whats-new/#')
+        summary = render(parse(r)["summary"]).replace('href="#', f'href="{SITE}whats-new/#')
         entries.append(f'''  <entry>
     <title>{html.escape(r["name"])}</title>
     <id>{url}</id>
