@@ -275,18 +275,20 @@ def page(releases):
         <li><a href="../#install">Install</a></li>
         <li><a href="../#missing">What’s missing</a></li>
         <li><a href="./" aria-current="page">What’s New</a></li>
-        <li><a class="button small" href="{GITHUB}/releases/latest">Download</a></li>
       </ul>
-      <details class="menu">
-        <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
-        <ul>
-          <li><a href="../#features">Features</a></li>
-          <li><a href="../#shortcuts">Shortcuts</a></li>
-          <li><a href="../#install">Install</a></li>
-          <li><a href="../#missing">What’s missing</a></li>
-          <li><a href="./" aria-current="page">What’s New</a></li>
-        </ul>
-      </details>
+      <div class="nav-end">
+        <a class="button small get" href="{GITHUB}/releases/latest">Download</a>
+        <details class="menu">
+          <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></summary>
+          <ul>
+            <li><a href="../#features">Features</a></li>
+            <li><a href="../#shortcuts">Shortcuts</a></li>
+            <li><a href="../#install">Install</a></li>
+            <li><a href="../#missing">What’s missing</a></li>
+            <li><a href="./" aria-current="page">What’s New</a></li>
+          </ul>
+        </details>
+      </div>
     </nav>
   </header>
   {sky()}

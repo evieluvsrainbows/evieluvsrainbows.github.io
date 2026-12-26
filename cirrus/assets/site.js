@@ -54,8 +54,8 @@ if (matchMedia("(hover: none) and (pointer: coarse)").matches && (navigator.shar
   }
 }
 
-// Marks the section being read in the navigation.
-const sections = [...document.querySelectorAll("main section[id]")];
+// Marks the section being read in the navigation. Sections without a link there clear the mark.
+const sections = [...document.querySelectorAll("main section")];
 if (sections.length) {
   const links = [...document.querySelectorAll('.nav a[href^="#"]')];
   let queued = false;
