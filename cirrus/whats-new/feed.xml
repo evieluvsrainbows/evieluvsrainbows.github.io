@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Cirrus releases</title>
+  <id>https://evieluvsrainbows.github.io/cirrus/whats-new/</id>
+  <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/"/>
+  <link rel="self" href="https://evieluvsrainbows.github.io/cirrus/whats-new/feed.xml"/>
+  <updated>2026-12-25T19:00:16Z</updated>
+  <author><name>Evelyn Rose</name></author>
+  <entry>
+    <title>Cirrus 2027.1 Alpha 3</title>
+    <id>https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-3</id>
+    <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-3"/>
+    <updated>2026-12-25T19:00:16Z</updated>
+    <content type="html">&lt;p&gt;This alpha of Cirrus, a native Bluesky client for the Mac, adds a page for your saved posts, uses much less memory for posts with several pictures, and fixes many problems with posts, settings and profiles. It still isn’t finished, so keep another Bluesky app around.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Cirrus 2027.1 Alpha 2.1</title>
+    <id>https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-2-1</id>
+    <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-2-1"/>
+    <updated>2026-12-24T18:04:18Z</updated>
+    <content type="html">&lt;p&gt;A hotfix for Alpha 2 of Cirrus, a native Bluesky client for the Mac. Your windows now come back only if macOS is set to keep them. It still isn’t finished, so keep another Bluesky app around.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Cirrus 2027.1 Alpha 2</title>
+    <id>https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-2</id>
+    <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-2"/>
+    <updated>2026-12-24T17:47:33Z</updated>
+    <content type="html">&lt;p&gt;This alpha of Cirrus, a native Bluesky client for the Mac, brings a simpler window for writing posts, a more helpful character counter, safer links and many fixes. It still isn’t finished, so keep another Bluesky app around.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Cirrus 2027.1 Alpha 1.2.1</title>
+    <id>https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-1-2-1</id>
+    <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-1-2-1"/>
+    <updated>2026-12-24T05:03:36Z</updated>
+    <content type="html">&lt;p&gt;A hotfix for Alpha 1.2 of Cirrus, a native Bluesky client for the Mac. The window for writing a post now shrinks again when you delete lines. It still isn’t finished, so keep another Bluesky app around.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Cirrus 2027.1 Alpha 1.2</title>
+    <id>https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-1-2</id>
+    <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-1-2"/>
+    <updated>2026-12-24T04:49:19Z</updated>
+    <content type="html">&lt;p&gt;Another small update to the first alpha of Cirrus, a native Bluesky client for the Mac. You can now quote a post without adding text, and quoting, feeds, profiles and VoiceOver are improved. It still isn’t finished, so keep another Bluesky app around.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Cirrus 2027.1 Alpha 1.1</title>
+    <id>https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-1-1</id>
+    <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-1-1"/>
+    <updated>2026-12-23T23:03:52Z</updated>
+    <content type="html">&lt;p&gt;A small update to the first alpha of Cirrus, a native Bluesky client for the Mac. Reposted posts no longer repeat in your feed, and the sidebar, Notifications and Search look better. It still isn’t finished, so keep another Bluesky app around.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Cirrus 2027.1 Alpha 1</title>
+    <id>https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-1</id>
+    <link href="https://evieluvsrainbows.github.io/cirrus/whats-new/#2027-1-alpha-1"/>
+    <updated>2026-12-23T21:29:50Z</updated>
+    <content type="html">&lt;p&gt;Welcome to the first alpha of Cirrus, a native Bluesky client for the Mac. It covers everyday reading and posting, but it isn’t finished, so keep another Bluesky app around.&lt;/p&gt;</content>
+  </entry>
+</feed>

@@ -23,6 +23,7 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cirrus", "operatingSystem": "macOS 15 or later", "applicationCategory": "SocialNetworkingApplication", "softwareVersion": "2027.1 Alpha 3", "url": "https://evieluvsrainbows.github.io/cirrus/", "downloadUrl": "https://github.com/evieluvsrainbows/Cirrus/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
   </script>
+  <link rel="alternate" type="application/atom+xml" title="Cirrus releases" href="whats-new/feed.xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js" defer></script>
 </head>
@@ -36,6 +37,7 @@
         <li><a href="#shortcuts">Shortcuts</a></li>
         <li><a href="#install">Install</a></li>
         <li><a href="#missing">What’s missing</a></li>
+        <li><a href="whats-new/">What’s New</a></li>
         <li><a class="button small" href="https://github.com/evieluvsrainbows/Cirrus/releases/latest">Download</a></li>
       </ul>
     </nav>
@@ -52,7 +54,7 @@
           <a class="button" href="https://github.com/evieluvsrainbows/Cirrus/releases/latest">Download the alpha</a>
           <a class="button quiet" href="#features">See what it does</a>
         </div>
-        <p class="meta">Version 2027.1 Alpha 3 · Apple silicon · macOS 15 Sequoia or later</p>
+        <p class="meta">Version 2027.1 Alpha 3 · Apple silicon · macOS 15 Sequoia or later · <a href="whats-new/">What’s new</a></p>
       </div>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/home-dark-1212.webp 1212w, assets/home-dark.webp 2424w" sizes="(min-width: 76rem) 76rem, 100vw">
@@ -68,16 +70,18 @@
         <article class="card reveal "><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10.200A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"/></svg><h3>Join in</h3><p>Like, repost, save and share, and find saved posts again under Saved in the sidebar. Follow people, and mute a thread when it gets to be too much.</p></article>
         <article class="card reveal "><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1.200-4 4-6 7.500-6s6.300 2 7.500 6"/></svg><h3>Look around</h3><p>Go back and forward between profiles like in a browser. Edit your own, including links, picture and banner.</p></article>
         <article class="card reveal "><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.700-8 9-4.800-1.300-8-4.500-8-9V6z"/></svg><h3>Stay comfortable</h3><p>Cirrus follows your Bluesky moderation settings and labelers, and you can mute or block people. It checks with you before a block, because blocks are public.</p></article>
-        <article class="card reveal" style="grid-column:1/-1"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><h3>Make it yours</h3><p>Pick light or dark, hide like, repost and reply counts, shorten <em>@name.bsky.social</em> to <em>@name</em>, or show exact dates. GIFs can autoplay, stay still or pause while you’re in another app, and you can leave replies, reposts or quotes out of your feed.</p></article>
+        <article class="card reveal full"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><h3>Make it yours</h3><p>Pick light or dark, hide like, repost and reply counts, shorten <em>@name.bsky.social</em> to <em>@name</em>, or show exact dates. GIFs can autoplay, stay still or pause while you’re in another app, and you can leave replies, reposts or quotes out of your feed.</p></article>
       </div>
     </section>
 
     <section class="block wrap" id="shortcuts" aria-labelledby="shortcuts-h">
       <div class="head"><h2 id="shortcuts-h">Hands on the keyboard.</h2><p>Move around, pick a post, open its links and act on it without reaching for the mouse.</p></div>
       <div class="keys">
-        <div class="card reveal"><h3>Getting around</h3><dl><div><dt>Home, Notifications, Search, Saved, Profile</dt><dd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Back and forward</dt><dd><kbd>⌘</kbd><kbd>[</kbd><kbd>]</kbd></dd></div><div><dt>Profile tabs</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Previous and next tab</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>[</kbd><kbd>]</kbd></dd></div><div><dt>Refresh</dt><dd><kbd>⌘</kbd><kbd>R</kbd></dd></div></dl></div>
+        <div class="column">
+          <div class="card reveal"><h3>Getting around</h3><dl><div><dt>Home, Notifications, Search, Saved, Profile</dt><dd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Back and forward</dt><dd><kbd>⌘</kbd><kbd>[</kbd><kbd>]</kbd></dd></div><div><dt>Profile tabs</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Previous and next tab</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>[</kbd><kbd>]</kbd></dd></div><div><dt>Refresh</dt><dd><kbd>⌘</kbd><kbd>R</kbd></dd></div></dl></div>
+          <div class="card reveal"><h3>Window</h3><dl><div><dt>Show the main window</dt><dd><kbd>⌘</kbd><kbd>0</kbd></dd></div><div><dt>Settings</dt><dd><kbd>⌘</kbd><kbd>,</kbd></dd></div><div><dt>Show or hide sidebar</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>S</kbd></dd></div><div><dt>Show or hide toolbar</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>T</kbd></dd></div><div><dt>Full screen</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>F</kbd></dd></div></dl></div>
+        </div>
         <div class="card reveal"><h3>Posts</h3><dl><div><dt>New post</dt><dd><kbd>⌘</kbd><kbd>N</kbd></dd></div><div><dt>Send your post</dt><dd><kbd>⌘</kbd><kbd>↩</kbd></dd></div><div><dt>Select a post</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div><div><dt>Open its thread</dt><dd><kbd>↩</kbd></dd></div><div><dt>Deselect</dt><dd><kbd>Esc</kbd></dd></div><div><dt>Reply</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Repost</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Like</dt><dd><kbd>⌘</kbd><kbd>L</kbd></dd></div><div><dt>Save</dt><dd><kbd>⌘</kbd><kbd>D</kbd></dd></div></dl></div>
-        <div class="card reveal"><h3>Window</h3><dl><div><dt>Show the main window</dt><dd><kbd>⌘</kbd><kbd>0</kbd></dd></div><div><dt>Settings</dt><dd><kbd>⌘</kbd><kbd>,</kbd></dd></div><div><dt>Show or hide sidebar</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>S</kbd></dd></div><div><dt>Show or hide toolbar</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>T</kbd></dd></div><div><dt>Full screen</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>F</kbd></dd></div></dl></div>
       </div>
     </section>
 
@@ -92,7 +96,7 @@
         <div class="card reveal"><h3>Prefer Terminal?</h3><p>This does the same job as steps two and three.</p><div class="code"><code id="cmd-quarantine" tabindex="0">xattr -dr com.apple.quarantine /Applications/Cirrus.app</code><button class="copy" type="button" data-copy="cmd-quarantine" hidden>Copy</button></div></div>
         <div class="card reveal"><h3>Check your download</h3><p>Every download comes with a <em>.sha256</em> file. Put both in one folder and run this there.</p><div class="code"><code id="cmd-checksum" tabindex="0">shasum -a 256 -c Cirrus-*.zip.sha256</code><button class="copy" type="button" data-copy="cmd-checksum" hidden>Copy</button></div></div>
         <div class="card reveal"><h3>Signing in</h3><p>Use your handle or email and an <a href="https://bsky.app/settings/app-passwords">App Password</a>, which you can revoke whenever you like. Your main password works too, and custom hosting providers are supported. Your sign-in is stored in your Mac’s Keychain, and signing out removes it.</p></div>
-        <div class="card reveal"><h3>Updating</h3><p>Cirrus doesn’t update itself, so check the <a href="https://github.com/evieluvsrainbows/Cirrus/releases">releases page</a> now and then. Alphas, betas and release candidates are the ones to try; nightlies are newer but more likely to break. After updating, you may need to allow Keychain access or sign in again.</p></div>
+        <div class="card reveal"><h3>Updating</h3><p>Cirrus doesn’t update itself, so check the <a href="https://github.com/evieluvsrainbows/Cirrus/releases">releases page</a> now and then. Alphas, betas and release candidates are the ones to try; nightlies are newer but more likely to break. <a href="whats-new/">What’s New</a> lists the changes in each release. After updating, you may need to allow Keychain access or sign in again.</p></div>
       </div>
     </section>
 
