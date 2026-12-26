@@ -7,8 +7,8 @@
   <title>What’s New in Cirrus</title>
   <meta name="description" content="Release notes for Cirrus, the native Bluesky client for Mac: what’s new, improved and fixed in every version.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f9fe" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#070b16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#8fc4fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e2a5c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://evieluvsrainbows.github.io/cirrus/whats-new/">
   <link rel="alternate" type="application/atom+xml" title="Cirrus releases" href="feed.xml">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
@@ -21,6 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/whats-new.css">
+  <script src="../assets/site.js" defer></script>
   <script src="../assets/whats-new.js" defer></script>
 </head>
 <body>
@@ -32,11 +33,23 @@
         <li><a href="../#features">Features</a></li>
         <li><a href="../#shortcuts">Shortcuts</a></li>
         <li><a href="../#install">Install</a></li>
+        <li><a href="../#missing">What’s missing</a></li>
         <li><a href="./" aria-current="page">What’s New</a></li>
         <li><a class="button small" href="https://github.com/evieluvsrainbows/Cirrus/releases/latest">Download</a></li>
       </ul>
+      <details class="menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+        <ul>
+          <li><a href="../#features">Features</a></li>
+          <li><a href="../#shortcuts">Shortcuts</a></li>
+          <li><a href="../#install">Install</a></li>
+          <li><a href="../#missing">What’s missing</a></li>
+          <li><a href="./" aria-current="page">What’s New</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
+  <div class="sky" aria-hidden="true"><svg viewBox="0 0 1200 600"><path d="M-40 230C130 244 290 196 480 134" stroke-width="3.4"/><path d="M-40 241C130 255 290 201 466 137" stroke-width="3.0"/><path d="M-40 252C130 266 290 206 452 140" stroke-width="2.6"/><path d="M-40 263C130 277 290 211 438 143" stroke-width="2.2"/><path d="M-40 274C130 288 290 216 424 146" stroke-width="1.8"/><path d="M-40 285C130 299 290 221 410 149" stroke-width="1.4"/><path d="M-40 296C130 310 290 226 396 152" stroke-width="1.0"/><path d="M760 150C930 164 1090 116 1280 54" stroke-width="3.4"/><path d="M760 161C930 175 1090 121 1266 57" stroke-width="3.0"/><path d="M760 172C930 186 1090 126 1252 60" stroke-width="2.6"/><path d="M760 183C930 197 1090 131 1238 63" stroke-width="2.2"/><path d="M760 194C930 208 1090 136 1224 66" stroke-width="1.8"/><path d="M760 205C930 219 1090 141 1210 69" stroke-width="1.4"/><path d="M760 216C930 230 1090 146 1196 72" stroke-width="1.0"/></svg></div>
 
   <div class="wrap changelog">
     <header class="intro">
@@ -64,6 +77,7 @@
 <div class="summary">
 <p>This alpha of Cirrus, a native Bluesky client for the Mac, adds a page for your saved posts, uses much less memory for posts with several pictures, and fixes many problems with posts, settings and profiles. It still isn’t finished, so keep another Bluesky app around.</p>
 </div>
+<ul class="highlights" aria-label="Highlights"><li>Your saved posts have their own page in the sidebar.</li><li>Posts with several pictures use much less memory.</li><li>You can open a post’s links from the keyboard.</li><li>GIFs can pause while you’re using another app.</li></ul>
 <details class="group new" open>
 <summary><h3>New features</h3><span class="count">6 items</span></summary>
 <div class="notes">
@@ -75,7 +89,7 @@
 <ul><li>Cirrus now remembers whether you hid the sidebar.</li></ul>
 </div>
 </details>
-<details class="group better" open>
+<details class="group better">
 <summary><h3>Improvements</h3><span class="count">18 items</span></summary>
 <div class="notes">
 <h4>Posts</h4>
@@ -86,7 +100,7 @@
 <ul><li>The editors for posts and your profile’s bio now use Apple’s newer text system.</li><li>Right-clicking in either editor no longer offers Font or Layout Orientation. Both are plain text, so fonts, colors and vertical text chosen there were never saved or posted.</li><li>Both editors now remember every switch under Substitutions in the Edit menu, such as Smart Dashes and Text Replacement, as they already did the spelling ones.</li><li>Smart Dashes is now off in both editors unless you turn it on, like Smart Quotes, so typing two hyphens keeps two hyphens.</li></ul>
 </div>
 </details>
-<details class="group fixed" open>
+<details class="group fixed">
 <summary><h3>Bug fixes</h3><span class="count">34 items</span></summary>
 <div class="notes">
 <h4>Posts</h4>
@@ -351,7 +365,7 @@
   <footer>
     <div class="wrap">
       <p>© 2026 Evelyn Rose. Cirrus is an independent project and isn’t affiliated with Bluesky.</p>
-      <p><a href="/">More apps</a> · <a href="https://github.com/evieluvsrainbows/Cirrus">Cirrus on GitHub</a></p>
+      <p>On iPhone or iPad? <a href="/perch/">Meet Perch</a> · <a href="/">More apps</a> · <a href="https://github.com/evieluvsrainbows/Cirrus">Cirrus on GitHub</a></p>
     </div>
   </footer>
 </body>

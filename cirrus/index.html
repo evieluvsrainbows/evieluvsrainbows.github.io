@@ -40,6 +40,16 @@
         <li><a href="whats-new/">What’s New</a></li>
         <li><a class="button small" href="https://github.com/evieluvsrainbows/Cirrus/releases/latest">Download</a></li>
       </ul>
+      <details class="menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#shortcuts">Shortcuts</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#missing">What’s missing</a></li>
+          <li><a href="whats-new/">What’s New</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
 
@@ -51,13 +61,16 @@
         <h1>A Bluesky app made for the Mac.</h1>
         <p class="lede">Real menus, proper keyboard shortcuts, a sidebar and a toolbar. Cirrus behaves the way you’d expect a Mac app to.</p>
         <div class="actions">
-          <a class="button" href="https://github.com/evieluvsrainbows/Cirrus/releases/latest">Download the alpha</a>
+          <a class="button download" href="https://github.com/evieluvsrainbows/Cirrus/releases/latest">Download the alpha</a>
+          <button class="button share" type="button" hidden>Copy link for your Mac</button>
           <a class="button quiet" href="#features">See what it does</a>
         </div>
         <p class="meta">Version 2027.1 Alpha 3 · Apple silicon · macOS 15 Sequoia or later · <a href="whats-new/">What’s new</a></p>
         <p class="early"><strong>Early alpha.</strong> No notifications, search or photo posting yet. <a href="#missing">See what’s missing</a></p>
       </div>
       <picture>
+        <source media="(max-width: 40rem) and (prefers-color-scheme: dark)" srcset="assets/home-phone-dark.webp" width="1424" height="1624">
+        <source media="(max-width: 40rem)" srcset="assets/home-phone-light.webp" width="1424" height="1624">
         <source media="(prefers-color-scheme: dark)" srcset="assets/home-dark-1212.webp 1212w, assets/home-dark.webp 2424w" sizes="(min-width: 76rem) 76rem, 100vw">
         <img class="shot" src="assets/home-light.webp" srcset="assets/home-light-1212.webp 1212w, assets/home-light.webp 2424w" sizes="(min-width: 76rem) 76rem, 100vw" width="2424" height="1912" fetchpriority="high" alt="The Cirrus window: a sidebar with Home, Notifications, Search and Saved beside the Home feed, showing a photo post with a reply threaded under it, and a post with a link card">
       </picture>
@@ -90,14 +103,26 @@
       </div>
     </section>
 
-    <section class="block wrap" id="shortcuts" aria-labelledby="shortcuts-h">
+    <section class="block wrap tinted" id="shortcuts" aria-labelledby="shortcuts-h">
       <div class="head"><h2 id="shortcuts-h">Hands on the keyboard.</h2><p>Move around, pick a post, open its links and act on it without reaching for the mouse.</p></div>
-      <div class="keys">
-        <div class="column">
-          <div class="card reveal"><h3>Getting around</h3><dl><div><dt>Home, Notifications, Search, Saved, Profile</dt><dd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Back and forward</dt><dd><kbd>⌘</kbd><kbd>[</kbd><kbd>]</kbd></dd></div><div><dt>Profile tabs</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Previous and next tab</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>[</kbd><kbd>]</kbd></dd></div><div><dt>Refresh</dt><dd><kbd>⌘</kbd><kbd>R</kbd></dd></div></dl></div>
-          <div class="card reveal"><h3>Window</h3><dl><div><dt>Show the main window</dt><dd><kbd>⌘</kbd><kbd>0</kbd></dd></div><div><dt>Settings</dt><dd><kbd>⌘</kbd><kbd>,</kbd></dd></div><div><dt>Show or hide sidebar</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>S</kbd></dd></div><div><dt>Show or hide toolbar</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>T</kbd></dd></div><div><dt>Full screen</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>F</kbd></dd></div></dl></div>
+      <dl class="favorites card reveal">
+        <div><dt>New post</dt><dd><kbd>⌘</kbd><kbd>N</kbd></dd></div>
+        <div><dt>Select a post</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+        <div><dt>Open its thread</dt><dd><kbd>↩</kbd></dd></div>
+        <div><dt>Reply</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div>
+        <div><dt>Like</dt><dd><kbd>⌘</kbd><kbd>L</kbd></dd></div>
+        <div><dt>Go back</dt><dd><kbd>⌘</kbd><kbd>[</kbd></dd></div>
+      </dl>
+      <div class="faq">
+        <details><summary>See every shortcut</summary>
+        <div class="keys">
+          <div class="column">
+            <div><h3>Getting around</h3><dl><div><dt>Home, Notifications, Search, Saved, Profile</dt><dd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Back</dt><dd><kbd>⌘</kbd><kbd>[</kbd></dd></div><div><dt>Forward</dt><dd><kbd>⌘</kbd><kbd>]</kbd></dd></div><div><dt>Profile tabs</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>1–5</kbd></dd></div><div><dt>Previous tab</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>[</kbd></dd></div><div><dt>Next tab</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>]</kbd></dd></div><div><dt>Refresh</dt><dd><kbd>⌘</kbd><kbd>R</kbd></dd></div></dl></div>
+            <div><h3>Window</h3><dl><div><dt>Show the main window</dt><dd><kbd>⌘</kbd><kbd>0</kbd></dd></div><div><dt>Settings</dt><dd><kbd>⌘</kbd><kbd>,</kbd></dd></div><div><dt>Show or hide sidebar</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>S</kbd></dd></div><div><dt>Show or hide toolbar</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>T</kbd></dd></div><div><dt>Full screen</dt><dd><kbd>⌃</kbd><kbd>⌘</kbd><kbd>F</kbd></dd></div></dl></div>
+          </div>
+          <div><h3>Posts</h3><dl><div><dt>New post</dt><dd><kbd>⌘</kbd><kbd>N</kbd></dd></div><div><dt>Send your post</dt><dd><kbd>⌘</kbd><kbd>↩</kbd></dd></div><div><dt>Select a post</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div><div><dt>Open its thread</dt><dd><kbd>↩</kbd></dd></div><div><dt>Deselect</dt><dd><kbd>Esc</kbd></dd></div><div><dt>Reply</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Repost</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Like</dt><dd><kbd>⌘</kbd><kbd>L</kbd></dd></div><div><dt>Save</dt><dd><kbd>⌘</kbd><kbd>D</kbd></dd></div></dl></div>
         </div>
-        <div class="card reveal"><h3>Posts</h3><dl><div><dt>New post</dt><dd><kbd>⌘</kbd><kbd>N</kbd></dd></div><div><dt>Send your post</dt><dd><kbd>⌘</kbd><kbd>↩</kbd></dd></div><div><dt>Select a post</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div><div><dt>Open its thread</dt><dd><kbd>↩</kbd></dd></div><div><dt>Deselect</dt><dd><kbd>Esc</kbd></dd></div><div><dt>Reply</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Repost</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>R</kbd></dd></div><div><dt>Like</dt><dd><kbd>⌘</kbd><kbd>L</kbd></dd></div><div><dt>Save</dt><dd><kbd>⌘</kbd><kbd>D</kbd></dd></div></dl></div>
+        </details>
       </div>
     </section>
 
@@ -154,7 +179,7 @@
   <footer>
     <div class="wrap">
       <p>© 2026 Evelyn Rose. Cirrus is an independent project and isn’t affiliated with Bluesky.</p>
-      <p><a href="/">More apps</a> · <a href="https://github.com/evieluvsrainbows/Cirrus">Cirrus on GitHub</a></p>
+      <p>On iPhone or iPad? <a href="/perch/">Meet Perch</a> · <a href="/">More apps</a> · <a href="https://github.com/evieluvsrainbows/Cirrus">Cirrus on GitHub</a></p>
     </div>
   </footer>
 </body>

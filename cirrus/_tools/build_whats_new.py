@@ -37,6 +37,15 @@ OUT = ROOT / "whats-new"
 # Alphas, betas, release candidates and stable releases. Nightlies are left out.
 TAG = re.compile(r"v(\d{4}\.\d+(?:\.\d+)*)(?:-(alpha|beta|rc)\.(\d+(?:\.\d+)*))?")
 SKIP_SECTIONS = {"What's missing", "Updates and feedback"}
+# A few short highlights to show above a release's notes, written by hand. Releases without any just show their notes.
+HIGHLIGHTS = {
+    "v2027.1-alpha.3": [
+        "Your saved posts have their own page in the sidebar.",
+        "Posts with several pictures use much less memory.",
+        "You can open a post’s links from the keyboard.",
+        "GIFs can pause while you’re using another app.",
+    ],
+}
 KINDS = {"New features": "new", "Improvements": "better", "Bug fixes": "fixed"}
 
 
@@ -182,10 +191,13 @@ def article(release, latest):
              f'<p class="meta">{" · ".join(meta)}</p>',
              '</header>',
              f'<div class="summary">\n{render(notes["summary"], 3)}\n</div>']
+    if tag in HIGHLIGHTS:
+        items = "".join(f"<li>{inline(i)}</li>" for i in HIGHLIGHTS[tag])
+        parts.append(f'<ul class="highlights" aria-label="Highlights">{items}</ul>')
     only_fixes = len(notes["changes"]) == 1
     for title, items in notes["changes"]:
         kind = KINDS.get(title) or sys.exit(f"{tag}: unknown group {title!r}")
-        parts.append(disclosure(title, kind, items, latest or only_fixes or kind == "new"))
+        parts.append(disclosure(title, kind, items, only_fixes or kind == "new"))
     if notes["try"]:
         parts.append(disclosure("What to try", "try", notes["try"], not notes["changes"]))
     parts += [f'<p class="links">{" ".join(links)}</p>', '</article>']
@@ -209,6 +221,12 @@ def home_page(releases):
     return text
 
 
+def sky():
+    """The clouds from the main page, so they are drawn in one place."""
+    found = re.search(r'<div class="sky".*?</div>', HOME.read_text(encoding="utf-8"), re.S)
+    return found[0] if found else sys.exit(f"{HOME.name}: no sky to copy")
+
+
 def page(releases):
     toc = "\n".join(toc_item(r) for r in releases)
     body = "\n".join(article(r, i == 0) for i, r in enumerate(releases))
@@ -223,8 +241,8 @@ def page(releases):
   <title>{title}</title>
   <meta name="description" content="{description}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f9fe" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#070b16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#8fc4fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e2a5c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="{SITE}whats-new/">
   <link rel="alternate" type="application/atom+xml" title="Cirrus releases" href="feed.xml">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
@@ -237,6 +255,7 @@ def page(releases):
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/whats-new.css">
+  <script src="../assets/site.js" defer></script>
   <script src="../assets/whats-new.js" defer></script>
 </head>
 <body>
@@ -248,11 +267,23 @@ def page(releases):
         <li><a href="../#features">Features</a></li>
         <li><a href="../#shortcuts">Shortcuts</a></li>
         <li><a href="../#install">Install</a></li>
+        <li><a href="../#missing">What’s missing</a></li>
         <li><a href="./" aria-current="page">What’s New</a></li>
         <li><a class="button small" href="{GITHUB}/releases/latest">Download</a></li>
       </ul>
+      <details class="menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+        <ul>
+          <li><a href="../#features">Features</a></li>
+          <li><a href="../#shortcuts">Shortcuts</a></li>
+          <li><a href="../#install">Install</a></li>
+          <li><a href="../#missing">What’s missing</a></li>
+          <li><a href="./" aria-current="page">What’s New</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
+  {sky()}
 
   <div class="wrap changelog">
     <header class="intro">
@@ -273,7 +304,7 @@ def page(releases):
   <footer>
     <div class="wrap">
       <p>© 2026 Evelyn Rose. Cirrus is an independent project and isn’t affiliated with Bluesky.</p>
-      <p><a href="/">More apps</a> · <a href="{GITHUB}">Cirrus on GitHub</a></p>
+      <p>On iPhone or iPad? <a href="/perch/">Meet Perch</a> · <a href="/">More apps</a> · <a href="{GITHUB}">Cirrus on GitHub</a></p>
     </div>
   </footer>
 </body>

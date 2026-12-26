@@ -12,3 +12,60 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     setTimeout(() => (button.textContent = "Copy"), 2000);
   });
 }
+
+// The menu on small screens. It opens and closes without this; this also closes it when you'd expect.
+const menu = document.querySelector(".menu");
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".menu summary")) menu.open = false;
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !menu.open) return;
+  menu.open = false;
+  menu.querySelector("summary").focus();
+});
+
+// Phones and tablets can't use a Mac download, so they get a way to send themselves the page.
+const share = document.querySelector(".share");
+if (matchMedia("(hover: none) and (pointer: coarse)").matches && (navigator.share || navigator.clipboard)) {
+  document.documentElement.classList.add("handheld");
+  if (share) {
+    const label = navigator.share ? "Share to your Mac" : share.textContent;
+    const url = document.querySelector("link[rel=canonical]").href;
+    share.textContent = label;
+    share.hidden = false;
+    share.addEventListener("click", async () => {
+      try {
+        if (navigator.share) return await navigator.share({ title: "Cirrus", url });
+        await navigator.clipboard.writeText(url);
+        share.textContent = "Link copied";
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        share.textContent = "Couldn’t share the link";
+      }
+      setTimeout(() => (share.textContent = label), 2000);
+    });
+  }
+}
+
+// Marks the section being read in the navigation.
+const sections = [...document.querySelectorAll("main section[id]")];
+if (sections.length) {
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    const current = sections.findLast((s) => s.getBoundingClientRect().top < innerHeight / 3);
+    for (const link of links) {
+      if (current && link.hash === `#${current.id}`) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  const queue = () => {
+    if (!queued) requestAnimationFrame(mark);
+    queued = true;
+  };
+  addEventListener("scroll", queue, { passive: true });
+  // Also when a disclosure opens or closes, or the window is resized.
+  new ResizeObserver(queue).observe(document.body);
+  mark();
+}
